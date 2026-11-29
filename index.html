@@ -201,7 +201,7 @@ img[src^="art/"]{image-rendering:auto}
   <div class="logo">PENJAGA</div>
   <button id="bNew" class="btn go">New Game</button>
   <button id="bCont" class="btn">Continue</button>
-  <div class="hint">Prototype v0.9 · Tap the text box to continue<br>Install: Chrome menu → Add to Home screen</div>
+  <div class="hint">Prototype v0.9.2 · Tap the text box to continue<br>Install: Chrome menu → Add to Home screen</div>
   <div id="badge" class="hint"></div>
 </section>
 
@@ -374,6 +374,8 @@ const TRAITS={Berani:{d:'Brave: STR +6%, DEF −4%',m:[1.06,.96,1,1,1]},Pemalu:{
 const TRK=Object.keys(TRAITS);
 const BORNEO=['buaya','ular','enggang','kongkang','gajah','lang','beruang'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+const CHEST={c:{n:'Bakul Rotan',r:'Common',col:'#c8c0b0',w:60},u:{n:'Peti Kayu',r:'Uncommon',col:'#78d8a0',w:28},r:{n:'Peti Tembaga',r:'Rare',col:'#6aa8f0',w:10},l:{n:'Peti Emas',r:'Legendary',col:'#f0c040',w:2}};
+const CRAFTK=30,UPK=[0,0,80,200];
 
 /* ================= PIXEL TOOLS ================= */
 const PAL={k:'#141018',y:'#f0c040',o:'#c07820',w:'#fff8e0',g:'#58b050',G:'#2c6830',r:'#d04040',b:'#4080d0',B:'#90d0f8',s:'#8a5a30',S:'#c89458',p:'#e888b8',P:'#a050a0',e:'#8890a0'};
@@ -543,7 +545,7 @@ let S=null,UID=Date.now();
 function newState(){return migrate({team:[mkMon('belang',5,0,[1.04,1,1.06,1,1.02])],box:[],items:{ubat:3},rm:50,prog:{},seen:{belang:1},bonded:{belang:1},sel:'kampung',snd:true,region:1})}
 function migrate(o){if(!o)return o;o.prog=Object.assign({endau:0,bakau:0,kem:0,elder:false,sungai:0,poacher:false,odu:false,ceo:false,rhino:false,elite:{}},o.prog||{});o.region=o.region||1;
  if(o.items)delete o.items.azimat;o.items=Object.assign({ubat:0},o.items);o.mats=o.mats||{};o.gear=o.gear||[];o.tools=o.tools||{teropong:1};o.kit=o.kit||['teropong'];
- if(o.tunes===undefined)o.tunes=1+(o.prog.elder?1:0)+(o.prog.odu?1:0);o.streak=o.streak||0;o.clock=o.clock||0;o.bounties=o.bounties||[];o.pc=o.pc||'boy';o.spd=o.spd||1;o.trial=o.trial||{best:0};
+ if(o.tunes===undefined)o.tunes=1+(o.prog.elder?1:0)+(o.prog.odu?1:0);o.streak=o.streak||0;o.clock=o.clock||0;o.bounties=o.bounties||[];o.pc=o.pc||'boy';o.spd=o.spd||1;o.trial=o.trial||{best:0};o.chests=Object.assign({c:0,u:0,r:0,l:0},o.chests||{});
  if(o.prog.elder&&!o.gear.some(g=>g.id==='batuEmbun'))o.gear.push({id:'batuEmbun',lv:1,uid:UID++});if(o.prog.odu&&!o.gear.some(g=>g.id==='rantaiManik'))o.gear.push({id:'rantaiManik',lv:1,uid:UID++});
  o.team.concat(o.box||[]).forEach(m=>{if(m.stg===undefined){m.stg=m.myth?1:0;delete m.myth}if(!m.iv)m.iv=[1,1,1,1,1];if(!m.tr)m.tr=pick(TRK);if(m.bond===undefined)m.bond=0;m.eq=m.eq||{};if(!m.known){m.known=learnable(m);m.set=defaultSet(m)}});return o}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -675,6 +677,7 @@ function renderPanel(){const k=S.sel,z=ZONES[k],p=$('#panel'),P=S.prog;p.innerHT
  if(!unlocked(k)){const q=document.createElement('p');q.innerHTML=ico('lock')+' '+LOCK[k];p.appendChild(q);return}
  const btn=[],el=P.ceo;
  if(z.hub){btn.push(['heal','Rest',heal]);btn.push(['shop','Trading Post',shop]);btn.push(['book','Bounties'+(S.bounties.some(b=>b.have>=b.need)?' !':''),bountySheet]);
+  const nc=Object.values(S.chests).reduce((a,b)=>a+b,0);if(nc)btn.unshift(['bag',`Open chests (${nc})`,chestSheet]);
   if(contraband())btn.push(['stump',`Hand in (${contraband()})`,handIn]);
   if(k==='kampung'&&P.elder)btn.push(['wave','Sail to Sabah',()=>travel(2)]);if(k==='rumah')btn.push(['wave','Sail home',()=>travel(1)]);
   para(p,`Badges: ${badges()} · Level cap: ${lvCap()} · Resting resets your streak and the clock.`)}
@@ -744,21 +747,33 @@ function shop(tab='buy'){let h=`<h3>${ico('shop','lg')} Trading Post ${closeBtn}
  if(tab==='buy'){h+=`<p style="margin:0 0 8px">You have ${ico('coin')} ${S.rm} ${CUR}.</p>`;const items=[['ubat','Ubat Akar','Restores 25 HP','art/item_ubat.png',15]];
   ['pelita','kasut'].forEach(t=>{if(!S.tools[t])items.push(['tool:'+t,TOOLS[t].n,TOOLS[t].d,'art/kit_'+t+'.png',TOOLS[t].price])});
   h+=items.map(([k,n,d,img,p])=>`<div class="card"><img class="s" src="${img}" style="width:44px;height:44px" alt=""><div class="c"><div class="t"><span>${n}</span><span>${ico('coin')} ${p}</span></div><small>${d}${k==='ubat'?' · you have '+S.items.ubat:''}</small></div><div class="btns"><button class="btn sm" data-buy="${k}" data-p="${p}">Buy</button></div></div>`).join('')}
- if(tab==='craft'){h+='<p style="margin:0 0 6px"><small>Each new piece gets a random bonus trait. Upgrade it up to +3 with more materials.</small></p>';
-  Object.entries(GEAR).filter(([,g])=>!g.boss).forEach(([id,g])=>{const rec=g.rec,ok=canPay(rec)&&S.rm>=(g.cost||0);h+=`<div class="card"><img class="s" src="${GICON(id)}" style="width:44px;height:44px" alt=""><div class="c"><b>${g.n}</b> <small>${g.slot==='h'?'Hiasan':'Pelindung'}</small><br><small>${g.d(1)}</small><br>${Object.entries(rec).map(([k,n])=>matChip(k,n,S.mats[k]||0)).join('')}${g.cost?` <small>+ ${g.cost} ${CUR}</small>`:''}</div><div class="btns"><button class="btn sm" data-craft="${id}" ${ok?'':'disabled'}>Craft</button></div></div>`});
+ if(tab==='craft'){h+='<p style="margin:0 0 6px"><small>Crafting costs materials and kupang. Each new piece may get a random bonus trait. Upgrade it up to +3.</small></p>';
+  Object.entries(GEAR).filter(([,g])=>!g.boss).forEach(([id,g])=>{const rec=g.rec,ck=CRAFTK+(g.cost||0),ok=canPay(rec)&&S.rm>=ck;h+=`<div class="card"><img class="s" src="${GICON(id)}" style="width:44px;height:44px" alt=""><div class="c"><b>${g.n}</b> <small>${g.slot==='h'?'Hiasan':'Pelindung'}</small><br><small>${g.d(1)}</small><br>${Object.entries(rec).map(([k,n])=>matChip(k,n,S.mats[k]||0)).join('')}<span class="mat ${S.rm<ck?'no':''}">${ico('coin')} ${ck}</span></div><div class="btns"><button class="btn sm" data-craft="${id}" ${ok?'':'disabled'}>Craft</button></div></div>`});
   if(!S.tools.beg){const ok=canPay(TOOLS.beg.rec);h+=`<div class="card"><img class="s" src="art/kit_beg.png" style="width:44px;height:44px" alt=""><div class="c"><b>Beg Rotan</b> <small>Kit tool</small><br><small>${TOOLS.beg.d}</small><br>${Object.entries(TOOLS.beg.rec).map(([k,n])=>matChip(k,n,S.mats[k]||0)).join('')}</div><div class="btns"><button class="btn sm" data-beg="1" ${ok?'':'disabled'}>Craft</button></div></div>`}
-  const up=S.gear.filter(g=>!GEAR[g.id].boss&&g.lv<3);if(up.length){h+='<h3 style="margin-top:10px">Upgrade</h3>'+up.map(g=>{const r=upRec(g),ok=canPay(r);return `<div class="card"><img class="s" src="${GICON(g.id)}" style="width:40px;height:40px" alt=""><div class="c"><b>${gearName(g)} → +${g.lv+1}</b><br>${Object.entries(r).map(([k,n])=>matChip(k,n,S.mats[k]||0)).join('')}</div><div class="btns"><button class="btn sm" data-up="${g.uid}" ${ok?'':'disabled'}>Upgrade</button></div></div>`}).join('')}}
+  const up=S.gear.filter(g=>!GEAR[g.id].boss&&g.lv<3);if(up.length){h+='<h3 style="margin-top:10px">Upgrade</h3>'+up.map(g=>{const r=upRec(g),uk=UPK[g.lv+1],ok=canPay(r)&&S.rm>=uk;return `<div class="card"><img class="s" src="${GICON(g.id)}" style="width:40px;height:40px" alt=""><div class="c"><b>${gearName(g)} → +${g.lv+1}</b><br>${Object.entries(r).map(([k,n])=>matChip(k,n,S.mats[k]||0)).join('')}<span class="mat ${S.rm<uk?'no':''}">${ico('coin')} ${uk}</span></div><div class="btns"><button class="btn sm" data-up="${g.uid}" ${ok?'':'disabled'}>Upgrade</button></div></div>`}).join('')}}
  if(tab==='mats'){const ks=Object.keys(MATS).filter(k=>S.mats[k]);h+=ks.length?ks.map(k=>`<div class="card"><img class="s" src="art/it_${k}.png" style="width:40px;height:40px" alt=""><div class="c"><b>${MATS[k].n} ×${S.mats[k]}</b><br><small>${MATS[k].d}</small></div></div>`).join(''):'<p>No materials yet. Win battles and explore to find them.</p>'}
  sheet(h,el=>{el.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{sfx('sel');shop(b.dataset.tab)});
   el.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const p=+b.dataset.p,k=b.dataset.buy;if(S.rm<p){toast('Not enough '+CUR);return}S.rm-=p;if(k==='ubat')S.items.ubat++;else{S.tools[k.slice(5)]=1;toast(TOOLS[k.slice(5)].n+' added to your kit')}sfx('tick');save();renderTop();shop('buy')});
-  el.querySelectorAll('[data-craft]').forEach(b=>b.onclick=()=>{const id=b.dataset.craft,g=GEAR[id];pay(g.rec);S.rm-=g.cost||0;const v=Math.random()<.5?pick(Object.keys(GVAR)):'';const it={id,lv:1,v,uid:UID++};S.gear.push(it);bump('craft');sfx('bond');save();renderTop();toast(`Crafted ${gearName(it)}!`);shop('craft')});
-  el.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const g=S.gear.find(x=>x.uid===+b.dataset.up);pay(upRec(g));g.lv++;bump('craft');sfx('lvl');save();toast(`${GEAR[g.id].n} is now +${g.lv}`);shop('craft')});
+  el.querySelectorAll('[data-craft]').forEach(b=>b.onclick=()=>{const id=b.dataset.craft,g=GEAR[id];pay(g.rec);S.rm-=CRAFTK+(g.cost||0);const v=Math.random()<.5?pick(Object.keys(GVAR)):'';const it={id,lv:1,v,uid:UID++};S.gear.push(it);bump('craft');sfx('bond');save();renderTop();toast(`Crafted ${gearName(it)}!`);shop('craft')});
+  el.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const g=S.gear.find(x=>x.uid===+b.dataset.up);S.rm-=UPK[g.lv+1];pay(upRec(g));g.lv++;bump('craft');sfx('lvl');save();toast(`${GEAR[g.id].n} is now +${g.lv}`);shop('craft')});
   const bg=el.querySelector('[data-beg]');if(bg)bg.onclick=()=>{pay(TOOLS.beg.rec);S.tools.beg=1;sfx('bond');save();toast('Beg Rotan added to your kit');shop('craft')}})}
 function kitSheet(){const n=kitSlots(),pc=S.pc==='girl'?'art/por_girl.png':'art/por_boy.png',tune=TUNES[S.tunes-1];
  let h=`<h3>${ico('bag','lg')} Penjaga's Kit ${closeBtn}</h3><div style="display:flex;gap:10px;align-items:center"><img src="${pc}" style="width:80px;height:80px;background:#fffaea;border:3px solid var(--night);border-radius:4px" alt=""><div><small>Tool slots: ${n} of 3 (one more per badge)</small><br><small>Flute: ${S.tunes} tune${S.tunes>1?'s':''} known. Playing <b>${tune.n}</b> (bond chance ×${tune.m}).</small></div></div>`;
  h+='<div class="lore">'+Object.keys(TOOLS).map(t=>{const own=S.tools[t],on=S.kit.includes(t);return `<div class="card" style="${own?'':'opacity:.5'}"><img class="s" src="art/kit_${t}.png" style="width:44px;height:44px" alt=""><div class="c"><b>${TOOLS[t].n}</b>${on?' <span class="chip" style="background:var(--gold)">Equipped</span>':''}<br><small>${TOOLS[t].d}${own?'':TOOLS[t].price?` · Buy at the Trading Post`:` · Craft at the Trading Post`}</small></div>${own?`<div class="btns"><button class="btn sm" data-kit="${t}">${on?'Remove':'Equip'}</button></div>`:''}</div>`}).join('')+'</div>';
  h+=`<div class="lore"><b>Tunes</b><br>${TUNES.map((t,i)=>`<small>${i<S.tunes?'♪':'·'} ${t.n} ×${t.m}: from ${t.from}</small>`).join('<br>')}</div>`;
  sheet(h,el=>el.querySelectorAll('[data-kit]').forEach(b=>b.onclick=()=>{const t=b.dataset.kit;if(S.kit.includes(t))S.kit=S.kit.filter(x=>x!==t);else{if(S.kit.length>=n){toast(`Only ${n} slot${n>1?'s':''}. Remove a tool first.`);return}S.kit.push(t)}sfx('sel');save();kitSheet()}))}
+/* ---- chests ---- */
+function openChest(k){const out=[],gm=(a,b)=>rnd(a,b),mat=n=>{for(let i=0;i<n;i++){const z=pick(regionPool().concat(['endau'])),m=pick(ZLOOT[z]||ZLOOT.endau);addMat(m);out.push(MATS[m].n)}},rare=n=>{for(let i=0;i<n;i++){const m=pick(['gaharu','kristal']);addMat(m);out.push(MATS[m].n)}};
+ const gear=lv=>{const id=pick(Object.keys(GEAR).filter(x=>!GEAR[x].boss)),it={id,lv,v:pick(Object.keys(GVAR)),uid:UID++};S.gear.push(it);out.push(gearName(it))};let money=0;
+ if(k==='c'){money=gm(10,25);mat(gm(1,2))}if(k==='u'){money=gm(30,60);mat(gm(2,3));S.items.ubat++;out.push('Ubat Akar')}
+ if(k==='r'){money=gm(80,150);mat(2);rare(1);if(Math.random()<.4)gear(1)}if(k==='l'){money=gm(200,400);mat(2);rare(2);gear(2)}
+ S.rm+=money;S.chests[k]--;return{money,out}}
+function chestSheet(res){const ks=Object.keys(CHEST).filter(k=>S.chests[k]);let h=`<h3>${ico('bag','lg')} Chests ${closeBtn}</h3>`;
+ if(res)h+=`<div class="lore" style="text-align:center"><img class="px" src="art/chest_${res.k}.png" style="width:96px;height:96px;animation:wob .5s steps(4) 2" alt=""><br><b style="color:${CHEST[res.k].col};text-shadow:1px 1px 0 #141018">${CHEST[res.k].n}</b><br>${ico('coin')} ${res.money} ${CUR}<br>${res.out.map(x=>`<span class="mat">${x}</span>`).join('')}</div>`;
+ h+=ks.length?ks.map(k=>`<div class="card"><img class="s" src="art/chest_${k}.png" style="width:48px;height:48px" alt=""><div class="c"><b>${CHEST[k].n} ×${S.chests[k]}</b><br><span class="chip" style="background:${CHEST[k].col}">${CHEST[k].r}</span></div><div class="btns"><button class="btn sm go" data-op="${k}">Open</button></div></div>`).join('')+`<button class="btn" data-all="1" style="width:100%">Open all</button>`:'<p>No chests left. Win battles and explore to find more.</p>';
+ sheet(h,el=>{el.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{const k=b.dataset.op,r=openChest(k);sfx(k==='l'||k==='r'?'bond':'win');save();renderTop();renderPanel();chestSheet(Object.assign(r,{k}))});
+  const a=el.querySelector('[data-all]');if(a)a.onclick=()=>{let money=0,out=[],top='c';['l','r','u','c'].forEach(k=>{while(S.chests[k]>0){const r=openChest(k);money+=r.money;out=out.concat(r.out);if(['c','u','r','l'].indexOf(k)>['c','u','r','l'].indexOf(top))top=k}});
+   const cnt={};out.forEach(x=>cnt[x]=(cnt[x]||0)+1);sfx('bond');save();renderTop();renderPanel();chestSheet({k:top,money,out:Object.entries(cnt).map(([x,n])=>n>1?`${x} ×${n}`:x)})}})}
 /* ---- bounties ---- */
 function regionPool(){return Object.keys(ZONES).filter(k=>ZONES[k].reg===S.region&&ZONES[k].pool&&unlocked(k))}
 function newBounty(){const zs=regionPool(),z=pick(zs),r=60+badges()*40;const T=[
@@ -851,6 +866,7 @@ function wildMon(k,bonus=0){const z=ZONES[k],L=Math.min(40,rnd(z.lv[0],z.lv[1])+
 function explore(k){if(firstAlive()<0){toast('Your beasts are exhausted. Rest at the hub.');return}S.clock++;renderTop();
  if(Math.random()<.4)return exploreEvent(k);startBattle({kind:'wild',zone:k,foes:[wildMon(k)]})}
 async function exploreEvent(k){const z=ZONES[k],R=Math.random()*100,amb=S.prog.kem>=1||S.region===2;
+ if(R<12){const k=rollChest();await dialog([{w:'',p:`art/chest_${k}.png`,t:`Half-buried under the roots, you find a ${CHEST[k].n} (${CHEST[k].r})! You carry it with you.`}]);S.chests[k]++;sfx('tick');save();return toMap()}
  if(R<30){const n=rnd(1,2),got=[];for(let i=0;i<n;i++){const m=pick(ZLOOT[k]);addMat(m);got.push(MATS[m].n)}sfx('tick');await dialog([{w:'',p:'art/it_'+(ZLOOT[k][0])+'.png',t:`You search the undergrowth and find: ${got.join(', ')}.`}]);save();return toMap()}
  if(R<50){const sp=pickWild(z),m=mkMon(sp,rnd(z.lv[0],z.lv[1]),0,null,true);S.seen[sp]=1;
   await dialog([{w:'',p:sprite(sp,0),t:`A wild ${SP[sp].nm[0]} is caught in a wire snare, struggling and frightened.`}]);
@@ -1011,21 +1027,25 @@ async function bond(){B.tunes--;const f=fMon(),sp=SP[f.sp],az=$('#azi'),fe=$('#f
  await say(test?`${nm(f)} listens, but does not move. It is testing your sincerity. Play again.`:f.hp/st(f).hp>.5?'It shakes off the tune! Weaken it first.':'It almost listened... So close!',1100);if(B.tunes===0)await say('You are out of breath. No more tunes this battle.',700)}
 function rollLoot(z,mult=1){const got=[],base=Math.round((.6+Math.min(.5,S.streak*.1))*100)/100,rolls=(hasTool('beg')?2:1)+(S.team[0]&&S.team[0].tr==='Tamak'?1:0);
  for(let r=0;r<rolls*mult;r++){if(Math.random()<base){const m=pick(ZLOOT[z]||ZLOOT.endau);addMat(m);got.push(MATS[m].n)}if(Math.random()<.05+Math.min(.1,S.streak*.02)){const m=ZRARE[z]||'kristal';addMat(m);got.push(MATS[m].n)}}return got}
+function rollChest(min){const f=1+Math.min(1,S.streak*.2)+(phase()==='night'?.3:0),w={c:CHEST.c.w,u:CHEST.u.w*f,r:CHEST.r.w*f,l:CHEST.l.w*f},ord=['c','u','r','l'];
+ let t=Object.values(w).reduce((a,b)=>a+b,0),x=Math.random()*t,k='c';for(const q of ord){if((x-=w[q])<0){k=q;break}}if(min&&ord.indexOf(k)<ord.indexOf(min))k=min;return k}
+async function gainChest(k,inBattle=true){S.chests[k]++;sfx(k==='l'?'bond':'tick');const t=`You found a ${CHEST[k].n} (${CHEST[k].r})! Open it at the hub.`;if(inBattle)await say(t,900);else toast(t)}
 function postHeal(){S.team.forEach(m=>{if(m.hp<=0)m.hp=1;else m.hp=Math.min(st(m).hp,m.hp+Math.round(st(m).hp*.25))})}
 function bondGain(){S.team.forEach(m=>{if(B.part.has(m.uid))m.bond=Math.min(100,(m.bond||0)+(m.tr==='Setia'?4:2))})}
 async function win(bonded){if(!bonded)sfx('win');const P=S.prog;bondGain();
- if(B.kind==='wild'){if(!bonded){const g=6+fMon().lvl*2;S.rm+=g;await say(`You won! You earned ${g} ${CUR}.`)}S.streak++;bump('streak',S.streak);if(phase()==='night')bump('night');bump('zone',1,B.zone);
+ if(B.kind==='wild'){if(!bonded)await say('You won!',500);await gainChest(rollChest());S.streak++;bump('streak',S.streak);if(phase()==='night')bump('night');bump('zone',1,B.zone);
   const got=rollLoot(B.zone,B.dbl?2:1);if(got.length)await say(`Found: ${got.join(', ')}.`,800);if(typeof P[B.zone]==='number')P[B.zone]++;
   postHeal();await say('Your beasts catch their breath. (+25% HP, fainted beasts revive with 1 HP)',700);await endBattle();return}
- const T=TRAINERS[B.id]||{n:B.name,foes:B.foes.map(f=>[f.sp,f.lvl]),post:[]},id=B.id,g=(40+Math.max(...B.foes.map(f=>f.lvl))*5)*(B.elite?2:1);S.rm+=g;await say(`You defeated ${B.name}! You earned ${g} ${CUR}.`);
+ const T=TRAINERS[B.id]||{n:B.name,foes:B.foes.map(f=>[f.sp,f.lvl]),post:[]},id=B.id,g=id==='trial'?0:(40+Math.max(...B.foes.map(f=>f.lvl))*5)*(B.elite?2:1);S.rm+=g;await say(g?`You defeated ${B.name}! You earned ${g} ${CUR}.`:`You defeated ${B.name}!`);
+ const boss=['elder','odu','ceo'].includes(id)||B.elite;await gainChest(id==='trial'?(B.floor>=10?'l':B.floor>=7?'r':'u'):boss?(Math.random()<.5?'l':'r'):id==='ambush'?rollChest('u'):'r');
  if(id==='ambush'||['kem1','kem2','poacher','ceo'].includes(id)){const j=rnd(1,2),c=id==='ambush'?0:1;addMat('jerat',j);if(c)addMat('peti',c);await say(`You seized ${j} wire snare${j>1?'s':''}${c?' and a smuggling crate':''}.`,800)}
  if(B.elite){addMat('kristal');addMat('gaharu');P.elite[id]=1;await say('Elite reward: Gaharu and Kristal Sungai.',800)}
  const got=rollLoot(B.zone);if(got.length)await say(`Found: ${got.join(', ')}.`,800);
  postHeal();
- if(id==='trial'){const fl=B.floor;S.trial.best=Math.max(S.trial.best,fl);S.rm+=fl*40;addMat(pick(['damar','batu','madu']),2);if(fl===5){addMat('gaharu');addMat('kristal')}await endBattle(true);
+ if(id==='trial'){const fl=B.floor;S.trial.best=Math.max(S.trial.best,fl);addMat(pick(['damar','batu','madu']),2);if(fl===5){addMat('gaharu');addMat('kristal')}await endBattle(true);
   if(fl===10){const first=!S.trial.cleared;S.trial.cleared=1;if(first){const t=mkMon('belang',30,1,[1.1,1.06,1.1,1.06,1.06]);t.cv=1;t.known=learnable(t);t.set=defaultSet(t);if(S.team.length<6)S.team.push(t);else S.box.push(t);S.bonded.belang=1;
     await dialog(['The top of the tualang opens to the sky.',{w:'',p:sprite('belang',1),t:'A black tiger steps out of the shadows and bows its head to you. A rare-coloured Datuk Belang joined you!'},'You have cleared the Rimba Trial.'])}else await dialog(['You have cleared the Rimba Trial again.']);save();return toMap()}
-  const c=await choice(`Floor ${fl} cleared! (+${fl*40} ${CUR})`,[['go',`Climb to floor ${fl+1}`,'','Your beasts recover 25% HP'],['out','Leave the trial','','You keep your rewards']]);save();if(c==='go')return trialStart(fl+1);return toMap()}
+  const c=await choice(`Floor ${fl} cleared!`,[['go',`Climb to floor ${fl+1}`,'','Your beasts recover 25% HP'],['out','Leave the trial','','You keep your rewards']]);save();if(c==='go')return trialStart(fl+1);return toMap()}
  await endBattle(true);
  if(T.post.length)await dialog(T.post.map(t=>({w:T.n,p:T.por,t})));
  if(id==='kem1')P.kem=Math.max(P.kem,1);
@@ -1052,7 +1072,7 @@ async function evolve(m,to){const o=$('#evo'),im=$('#evimg'),msg=$('#evmsg');o.c
 document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else AU.ctx.resume()});
 document.addEventListener('pointerdown',()=>{auInit();if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume();if(S&&S.snd&&!AU.track&&show.cur!=='title')playTrack(show.cur==='battle'?'battle':'map')},{passive:true});
 try{if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-window.__dbg={renderBattle:()=>renderBattle(),get SPEED(){return SPEED},autoPick,exploreEvent,trialStart,shop,kitSheet,bountySheet,fillBounties,choice,learnable,defaultSet,rollLoot,ZONES,tombFx,clearTombs,statSheet,chooseEl,evolve,travel,lvCap,badges,migrate,placeMons,ctr,buffFx,healFx,cutIn,fxInit,FX,typeSfx,get S(){return S},set S(v){S=v},get B(){return B},st,nm,SP,MOVES,eff,act,explore,trainer,toMap,newState,mkMon,dexSheet,teamSheet,closeSheet,startBattle,fMon:()=>fMon(),pMon:()=>pMon(),save};
+window.__dbg={chestSheet,openChest,rollChest,renderBattle:()=>renderBattle(),get SPEED(){return SPEED},autoPick,exploreEvent,trialStart,shop,kitSheet,bountySheet,fillBounties,choice,learnable,defaultSet,rollLoot,ZONES,tombFx,clearTombs,statSheet,chooseEl,evolve,travel,lvCap,badges,migrate,placeMons,ctr,buffFx,healFx,cutIn,fxInit,FX,typeSfx,get S(){return S},set S(v){S=v},get B(){return B},st,nm,SP,MOVES,eff,act,explore,trainer,toMap,newState,mkMon,dexSheet,teamSheet,closeSheet,startBattle,fMon:()=>fMon(),pMon:()=>pMon(),save};
 title();
 }
 </script>
