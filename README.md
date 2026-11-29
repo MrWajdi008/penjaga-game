@@ -6,4 +6,4 @@ A retro creature-bonding game set in Malaysia's rainforests. Bond with real Sout
 
 On Android, open the link in Chrome and choose **Add to Home screen** to install it as an app that works offline.
 
-Prototype v0.8.1. Plain HTML and JavaScript, no build step.
+Prototype v0.9. Plain HTML and JavaScript, no build step.
