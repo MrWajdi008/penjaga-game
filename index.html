@@ -46,7 +46,7 @@ img[src^="art/"]{image-rendering:auto}
 .btn:disabled{opacity:.45;filter:grayscale(1)}
 .btn.go{background:var(--gold)}
 .btn.sm{min-height:34px;padding:4px 8px;font-size:var(--f1)}
-.chip{display:inline-block;font-size:var(--f1);line-height:1;padding:3px 5px 2px;border:2px solid var(--night);border-radius:3px;color:var(--night);font-weight:800;vertical-align:middle}
+.chip{display:inline-block;flex-shrink:0;white-space:nowrap;font-size:var(--f1);line-height:1;padding:3px 5px 2px;border:2px solid var(--night);border-radius:3px;color:var(--night);font-weight:800;vertical-align:middle}
 .bar{position:relative;height:9px;background:#3a3030;border:2px solid var(--night);border-radius:2px;overflow:hidden}
 .bar>i{display:block;height:100%;background:#58c050;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25);transition:width .45s steps(12)}
 .bar.sp>i{background:var(--gold)}
@@ -103,7 +103,8 @@ img[src^="art/"]{image-rendering:auto}
 #pmon .tomb{width:36%;margin-left:-18%}
 @keyframes tombup{from{clip-path:inset(100% 0 0 0);transform:translateY(10px)}to{clip-path:inset(0 0 0 0);transform:none}}
 .srow{display:flex;align-items:center;gap:6px;margin-bottom:5px}
-#fbox .nmr>span:last-child,#pbox .nmr>span:last-child{display:flex;gap:3px}
+#fbox .nmr>span:last-child,#pbox .nmr>span:last-child{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0}
+#fbox .nmr>span:first-child,#pbox .nmr>span:first-child{min-width:0}
 #fmon .bm{transform:scaleX(-1)}
 #pmon{left:3%;bottom:7%;width:176px;height:176px}
 .lunge-p{animation:lp .3s steps(3)}@keyframes lp{50%{transform:translate(28px,-14px)}}
@@ -201,7 +202,7 @@ img[src^="art/"]{image-rendering:auto}
   <div class="logo">PENJAGA</div>
   <button id="bNew" class="btn go">New Game</button>
   <button id="bCont" class="btn">Continue</button>
-  <div class="hint">Prototype v0.9.2 · Tap the text box to continue<br>Install: Chrome menu → Add to Home screen</div>
+  <div class="hint">Prototype v1.0 · Tap the text box to continue<br>Install: Chrome menu → Add to Home screen</div>
   <div id="badge" class="hint"></div>
 </section>
 
@@ -323,7 +324,7 @@ const ORDER=['belang','beruang','cipan','tenggiling','gajah','duyung','buaya','u
 const LOST={n:'Badak Sumbu',real:'Sumatran rhinoceros. Declared extinct in the wild in Malaysia in 2015. The last one in the country, Iman, died in Sabah in 2019.'};
 const ZONES={
 kampung:{reg:1,n:'Kampung Peta',sub:'Home. Opah keeps the lamp lit.',ic:'house',hub:1},
-endau:{reg:1,n:'Endau Rainforest',sub:'Old lowland forest. Wild beasts Lv 3–7.',ic:'tree',lv:[3,7],pool:[['kancil',30],['tenggiling',22],['enggang',20],['beruang',20],['kongkang',5]]},
+endau:{reg:1,n:'Endau Rainforest',sub:'Old lowland forest. Wild beasts Lv 2–5.',ic:'tree',lv:[2,5],pool:[['kancil',30],['tenggiling',22],['enggang',20],['beruang',20],['kongkang',5]]},
 bakau:{reg:1,n:'Mangrove Coast',sub:'Roots, mudflats and seagrass. Lv 6–10.',ic:'wave',lv:[6,10],pool:[['lang',30],['buaya',25],['duyung',20],['ular',20],['kancil',5]]},
 kem:{reg:1,n:'Gergasi Camp',sub:'The clearing site of Gergasi Ladang Bhd.',ic:'stump'},
 chini:{reg:1,n:'Tasik Chini',sub:'The sacred lake. Lv 10–14.',ic:'lotus',lv:[10,14],pool:[['cipan',30],['ular',22],['beruang',13],['enggang',12],['gajah',13],['kongkang',10]]},
@@ -337,8 +338,8 @@ const MAPS={1:{img:'art/map.jpg',pos:{kampung:[.60,.745],endau:[.63,.33],bakau:[
  2:{img:'art/map2.jpg',pos:{rumah:[.38,.66],sungai:[.56,.60],kabus:[.30,.33],puncak:[.42,.14],menara:[.82,.47],trial:[.16,.50]}}};
 const BGPOS={endau:[.73,.51,.34,.755],bakau:[.73,.51,.34,.755],kem:[.73,.51,.34,.755],chini:[.73,.51,.34,.755],sungai:[.77,.59,.32,.85],kabus:[.82,.58,.33,.85],puncak:[.79,.40,.33,.76],menara:[.80,.45,.34,.83],trial:[.72,.615,.37,.785]};
 const TRAINERS={
-kem1:{n:'Foreman Rizal',zone:'kem',por:'art/por_rizal.png',foes:[['buaya',9],['ular',10]],pre:['These animals are company property now, kid.','If you want them, you\'ll have to take them from me.'],post:['Tch. The site manager will hear about this.']},
-kem2:{n:'Hamdan, Site Manager',zone:'kem',por:'art/por_hamdan.png',foes:[['lang',11],['gajah',12]],pre:['Every acre we clear pays the shareholders.','A village kid with a tiger cub won\'t stop progress.'],post:['...Fine. Take your animals. On paper, the land is still ours.']},
+kem1:{n:'Foreman Rizal',zone:'kem',por:'art/por_rizal.png',foes:[['buaya',8],['ular',9]],pre:['These animals are company property now, kid.','If you want them, you\'ll have to take them from me.'],post:['Tch. The site manager will hear about this.']},
+kem2:{n:'Hamdan, Site Manager',zone:'kem',por:'art/por_hamdan.png',foes:[['lang',10],['gajah',11]],pre:['Every acre we clear pays the shareholders.','A village kid with a tiger cub won\'t stop progress.'],post:['...Fine. Take your animals. On paper, the land is still ours.']},
 elder:{n:'Tok Embun',zone:'chini',por:'art/por_elder.png',foes:[['tenggiling',14],['buaya',15],['ular',17,1]],pre:['So. You are Opah\'s grandchild.','The lake remembers its dragon. It will not bless a Penjaga who brings only fire.','Show me that your beasts follow you out of trust, not fear.'],post:['Hm. Your tiger did not flinch before the dragon.','Take the Lencana Chini. The rivers of Sabah are calling you next.']},
 poacher:{n:'Jalak the Poacher',zone:'kabus',por:'art/por_poacher.png',foes:[['dahan',21],['binturong',22],['buaya',23,1]],pre:['Hornbill casques sell high in the city, you know.','Clear off, kid, or your tiger goes in a crate too.'],post:['Alright, alright! I never saw you.','But the boss in the tower pays better than you scare.']},
 odu:{n:'Odu Lumai',zone:'puncak',por:'art/por_odu.png',foes:[['gading',26],['dahan',27,1],['orangutan',29,1]],pre:['You climbed all the way up here with a tiger from the Peninsula.','Our people say the spirits rest on this mountain. It has watched the forests below grow thin.','Show me your bond is strong enough to face what waits in the city.'],post:['Your beasts trust you. That is rarer than any badge.','Take the Lencana Kinabalu. Now go down and face the people who sign the papers.']},
@@ -376,6 +377,224 @@ const BORNEO=['buaya','ular','enggang','kongkang','gajah','lang','beruang'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const CHEST={c:{n:'Bakul Rotan',r:'Common',col:'#c8c0b0',w:60},u:{n:'Peti Kayu',r:'Uncommon',col:'#78d8a0',w:28},r:{n:'Peti Tembaga',r:'Rare',col:'#6aa8f0',w:10},l:{n:'Peti Emas',r:'Legendary',col:'#f0c040',w:2}};
 const CRAFTK=30,UPK=[0,0,80,200];
+/* ================= v1.0 EXPANSION DATA ================= */
+RAR.D={n:'Data Deficient',c:'#a8c0d8',ease:.7};
+Object.assign(SP,{
+saola:{nm:['Saola','Saola Kemala','Tanduk Kemala'],t:'Ghaib',b:[70,62,80,66,90],mv:['rempuh','bisikan','renung'],sig:[{n:'Tanduk Halus',p:100},{n:'Embun Kemala',p:140},{n:'Cahaya Annam',p:160}],rar:'L',iucn:'Critically Endangered',el2:['Tanah','Angin'],
+ real:'Saola. Found only in the Annamite Mountains of Vietnam and Laos, and first described by science in 1992.',myth:'Hunters in the Annamites say you only see a saola once in your life, and only if the forest allows it.'},
+patin:{nm:['Patin Raksasa','Patin Batu','Raja Sungai'],t:'Air',b:[80,78,35,90,55],mv:['rempuh','arus','berlindung'],sig:[{n:'Hempasan Patin',p:95},{n:'Perisai Batu Sungai',p:130,fx:{selfDef:1}},{n:'Pulau Bergerak',p:155}],rar:'L',iucn:'Critically Endangered',el2:['Tanah','Ghaib'],
+ real:'Mekong giant catfish. One of the largest freshwater fish on Earth, and toothless as an adult.',myth:'River people say it meditates in the deep stone pools, like a monk.'},
+pesut:{nm:['Pesut','Pesut Rumpai','Naga Pesut'],t:'Air',b:[62,58,72,72,85],mv:['libas','semburan','rumpai'],sig:[{n:'Lompatan Pesut',p:85},{n:'Lagu Sungai',p:70,fx:{heal:.3}},{n:'Arus Teratai',p:150}],rar:'R',iucn:'Endangered',el2:['Ghaib','Angin'],
+ real:'Irrawaddy dolphin. A round-headed river dolphin of the Mekong, Mahakam and Ayeyarwady.',myth:'Fishermen say the pesut once guided boats home through the fog.'},
+sekendi:{nm:['Sekendi Raya','Sekendi Kabus','Sekendi Diraja'],t:'Angin',b:[74,55,80,60,72],mv:['patuk','sambar','kepak'],sig:[{n:'Paruh Gangsa',p:95},{n:'Selubung Asap',p:125,fx:{foeAtk:-1}},{n:'Sayap Bendang',p:150}],rar:'L',iucn:'Critically Endangered',el2:['Tanah','Air'],
+ real:'Giant ibis. The largest ibis in the world, and the national bird of Cambodia.',myth:'Its wings are said to carry the pattern of every rice field it has flown over.'},
+tuntong:{nm:['Tuntong','Tuntong Tebing','Tuntong Air Terjun'],t:'Tanah',b:[55,95,30,85,60],mv:['gigit','lontar','sembunyi'],sig:[{n:'Tempurung Tebing',p:0,fx:{selfDef:2,heal:.3}},{n:'Benteng Tebing',p:120},{n:'Air Terjun Purba',p:150,fx:{heal:.2}}],rar:'L',iucn:'Critically Endangered',el2:['Air','Ghaib'],
+ real:'Southern river terrapin. Cambodia\'s "Royal Turtle", with fewer than 500 adults left.',myth:'The oldest ones carry a riverbank on their backs, and the river never forgets them.'},
+kelisa:{nm:['Kelisa','Kelisa Merah','Naga Kelisa'],t:'Api',b:[82,60,78,64,70],mv:['gigit','bara','muslihat'],sig:[{n:'Sisik Bara',p:90},{n:'Sirip Api',p:125},{n:'Murka Naga',p:155}],rar:'R',iucn:'Endangered',el2:['Air','Angin'],
+ real:'Asian arowana. Prized as a "lucky" fish, it is protected from commercial trade under CITES Appendix I.',myth:'Called the dragonfish, it is said to become a dragon if it ever reaches the sea.'},
+komodo:{nm:['Biawak Komodo','Komodo Lahar','Naga Komodo'],t:'Api',b:[88,72,55,78,55],mv:['gigit','cakarApi','desis'],sig:[{n:'Gigitan Komodo',p:100,fx:{foeDef:-1}},{n:'Lahar Komodo',p:130},{n:'Naga Gunung Api',p:155}],rar:'R',iucn:'Endangered',el2:['Tanah','Ghaib'],
+ real:'Komodo dragon. The largest living lizard, found only in Komodo National Park and on Flores.',myth:'Island stories say the first dragon was born a twin to a human child, so they are family.'},
+anoa:{nm:['Anoa','Anoa Kuarza','Anoa Gunung'],t:'Tanah',b:[80,82,50,80,52],mv:['rempuh','hentak','berlindung'],sig:[{n:'Tanduk Tajam',p:95},{n:'Tanduk Kuarza',p:130},{n:'Puncak Kembar',p:155}],rar:'R',iucn:'Endangered',el2:['Air','Api'],
+ real:'Lowland anoa. A dwarf buffalo found only on Sulawesi and nearby Buton.',myth:'Its awakened horns are said to be chipped from the two highest peaks of Sulawesi.'},
+kerahantu:{nm:['Kera Hantu','Kera Hantu Bulan'],t:'Ghaib',b:[60,50,90,55,80],mv:['lompat','bisikan','renung'],sig:[{n:'Mata Bulan',p:90},{n:'Renungan Hantu',p:125}],rar:'U',iucn:'Vulnerable',
+ real:'Gursky\'s spectral tarsier. Each of its eyes is about as big as its brain.',myth:'Villagers say it watches over the forest at night, so no one else has to.'},
+kuskus:{nm:['Kuskus Beruang','Kuskus Rimbun'],t:'Tanah',b:[62,72,40,82,62],mv:['cengkam','lontar','sembunyi'],sig:[{n:'Pelukan Dahan',p:85,fx:{heal:.15}},{n:'Belitan Akar',p:120,fx:{foeDef:-1}}],rar:'U',iucn:'Vulnerable',
+ real:'Sulawesi bear cuscus. A slow, leaf-eating marsupial, and the only cuscus active by day.',myth:'Its leafy awakened form is so still that birds build nests in its fur.'},
+maleo:{nm:['Maleo','Maleo Bara','Maleo Gunung Api'],t:'Api',b:[66,64,62,70,80],mv:['patuk','bara','kepak'],sig:[{n:'Pasir Panas',p:90},{n:'Ledakan Bara',p:125},{n:'Letusan Gunung',p:155}],rar:'L',iucn:'Critically Endangered',el2:['Tanah','Angin'],
+ real:'Maleo. It buries its huge eggs in sand warmed by the sun or by volcanoes, then leaves.',myth:'The volcano is said to be its true parent, keeping every egg warm.'},
+kakatua:{nm:['Kakatua','Kakatua Suria','Kakatua Mahkota'],t:'Angin',b:[68,52,84,60,78],mv:['patuk','tiupan','pekik'],sig:[{n:'Jambul Suria',p:90},{n:'Kipas Suria',p:125},{n:'Mahkota Taufan',p:150}],rar:'L',iucn:'Critically Endangered',el2:['Api','Ghaib'],
+ real:'Yellow-crested cockatoo. Trapped for the cage-bird trade until only a couple of thousand remained.',myth:'When it raises its crest, the sun is said to rise a little faster.'},
+seladang:{nm:['Seladang','Seladang Banjaran'],t:'Tanah',b:[84,74,45,82,45],mv:['rempuh','hentak','berlindung'],sig:[{n:'Rempuhan Seladang',p:95},{n:'Gegaran Banjaran',p:125}],rar:'U',iucn:'Vulnerable',
+ real:'Gaur. The largest wild cattle in the world, with white "socks" on its legs.',myth:'Its awakened hump is a mountain ridge, and the forest grows on it.'},
+kuang:{nm:['Kuang Raya','Kuang Purnama'],t:'Angin',b:[58,55,78,60,82],mv:['patuk','tiupan','kepak'],sig:[{n:'Tarian Kuang',p:60,fx:{foeAtk:-2}},{n:'Seribu Purnama',p:120}],rar:'U',iucn:'Vulnerable',
+ real:'Great argus. The male clears a dancing floor and fans out wings covered in eye-spots.',myth:'Every eye-spot is said to be a moon it has danced under.'},
+belangkas:{nm:['Belangkas','Belangkas Purba'],t:'Air',b:[55,88,40,70,72],mv:['libas','semburan','sembunyi'],sig:[{n:'Ekor Tombak',p:85},{n:'Darah Biru Purba',p:110,fx:{heal:.25}}],rar:'D',iucn:'Data Deficient',
+ real:'Horseshoe crab. A "living fossil" with blue blood, closer to spiders than to crabs.',myth:'It has crawled along these shores since before the first forest grew.'},
+keluang:{nm:['Keluang','Keluang Senja','Keluang Bintang'],t:'Angin',b:[66,50,86,58,80],mv:['gigit','sambar','pekik'],sig:[{n:'Sambaran Malam',p:95},{n:'Sayap Senja',p:125},{n:'Langit Berbintang',p:150}],rar:'R',iucn:'Endangered',el2:['Ghaib','Api'],
+ real:'Large flying fox. One of the biggest bats in the world; it plants forests by spreading seeds.',myth:'Its awakened wings carry the night sky from one forest to the next.'},
+memerang:{nm:['Memerang','Memerang Arus','Hulubalang Sungai'],t:'Air',b:[76,58,82,62,66],mv:['gigit','hempas','muslihat'],sig:[{n:'Selam Pantas',p:95},{n:'Arus Berjalur',p:125},{n:'Hulubalang Arus',p:150}],rar:'R',iucn:'Endangered',el2:['Tanah','Angin'],
+ real:'Hairy-nosed otter. Asia\'s rarest otter, once believed extinct.',myth:'The river warrior who keeps the swamp channels clear.'}});
+ORDER.push('seladang','kuang','belangkas','keluang','memerang','tuntong','kelisa','sekendi','pesut','patin','saola','kuskus','kerahantu','anoa','maleo','kakatua','komodo');
+NOCT.push('keluang','kerahantu');
+ZONES.endau.pool.push(['seladang',8],['kuang',10]);ZONES.bakau.pool.push(['belangkas',12],['memerang',8]);ZONES.chini.pool.push(['keluang',8],['seladang',6]);
+ZONES.sungai.pool.push(['memerang',10]);ZONES.kabus.pool.push(['kuang',8],['keluang',8]);
+Object.assign(ZONES,{
+apung:{reg:3,n:'Stilt Village',sub:'Yeay Sophea\'s fishing village on the Mekong.',ic:'house',hub:1},
+paya:{reg:3,n:'Flooded Forest',sub:'Trees standing in brown floodwater. Lv 30–35.',ic:'tree',lv:[30,35],pool:[['tuntong',18],['kelisa',15],['sekendi',12],['buaya',15],['ular',15],['memerang',12],['keluang',13]]},
+lubuk:{reg:3,n:'Mekong Rapids',sub:'Deep pools between rocky islets. Lv 33–38.',ic:'wave',lv:[33,38],pool:[['pesut',22],['patin',14],['memerang',15],['tuntong',10],['lang',15],['buaya',12],['sekendi',12]]},
+annam:{reg:3,n:'Annamite Hills',sub:'Cloud forest on the Vietnam–Laos border. Lv 36–41.',ic:'peak',lv:[36,41],pool:[['saola',8],['dahan',15],['kongkang',14],['beruang',15],['keluang',14],['seladang',17],['kancil',17]]},
+gudang:{reg:3,n:'Riverside Warehouse',sub:'Trucks come and go here at night.',ic:'stump'},
+bugis:{reg:4,n:'Boat-Builders\' Village',sub:'Daeng Mappa builds pinisi ships on this beach.',ic:'house',hub:1},
+rimbasul:{reg:4,n:'Sulawesi Rainforest',sub:'Strangler figs and limestone. Lv 42–47.',ic:'tree',lv:[42,47],pool:[['kuskus',24],['kerahantu',20],['kakatua',12],['anoa',16],['ular',15],['keluang',13]]},
+pantai:{reg:4,n:'Volcano Beach',sub:'Black sand warmed by the volcano. Lv 45–50.',ic:'peak',lv:[45,50],pool:[['maleo',22],['belangkas',15],['kakatua',13],['buaya',15],['lang',18],['duyung',17]]},
+savana:{reg:4,n:'Komodo Island',sub:'Dry savannah: dragon country. Lv 48–53.',ic:'tree',lv:[48,53],pool:[['komodo',30],['kakatua',15],['lang',20],['ular',15],['keluang',20]]},
+kapal:{reg:4,n:'The Rusty Ship',sub:'A cargo ship anchored far offshore.',ic:'wave'}});
+MAPS[3]={img:'art/map3.jpg',pos:{apung:[.49,.70],paya:[.17,.62],lubuk:[.78,.48],annam:[.45,.15],gudang:[.84,.735]}};
+MAPS[4]={img:'art/map4.jpg',pos:{bugis:[.24,.47],rimbasul:[.50,.16],pantai:[.80,.46],savana:[.20,.75],kapal:[.78,.74]}};
+Object.assign(BGPOS,{paya:[.80,.57,.35,.82],annam:[.80,.55,.35,.86],lubuk:[.82,.43,.30,.73],gudang:[.70,.55,.35,.85],rimbasul:[.75,.55,.30,.80],pantai:[.80,.68,.35,.86],savana:[.75,.50,.35,.80],kapal:[.75,.50,.30,.80]});
+Object.assign(ZLOOT,{paya:['rotan','damar','batu','buluh'],lubuk:['batu','buluh','madu'],annam:['damar','madu','biji','rotan'],gudang:['rotan','buluh'],rimbasul:['damar','rotan','biji','madu'],pantai:['batu','buluh','biji'],savana:['batu','rotan','madu'],kapal:['rotan','batu']});
+Object.assign(ZRARE,{paya:'gaharu',lubuk:'kristal',annam:'gaharu',gudang:'kristal',rimbasul:'gaharu',pantai:'kristal',savana:'kristal',kapal:'gaharu'});
+Object.assign(GEAR,{kainKrama:{n:'Kain Krama',slot:'p',d:()=>'Takes 10% less damage from every hit',boss:1,ic:'eq_batik'},layarPinisi:{n:'Layar Pinisi',slot:'h',d:()=>'Spirit bar fills 30% faster and DEX +6%',boss:1,ic:'it_buluh'}});
+TUNES.push({n:'Lagu Sungai',m:1.9,from:'Yeay Sophea'},{n:'Lagu Pulau',m:2.2,from:'Ranger Yosef'});
+const YEAY='art/por_mekong.png',LINH='art/por_rangervn.png',DAENG='art/por_bugis.png',YOSEF='art/por_rangerkm.png',BROKER='art/por_broker.png',LEMAN2='art/por_leman2.png';
+Object.assign(TRAINERS,{
+linh:{n:'Ranger Linh',zone:'lubuk',por:LINH,foes:[['memerang',35,1],['pesut',36,1],['sekendi',38,2]],pre:['Stop right there. Another buyer, come to see what is in the crates?','...A Penjaga? Anyone can carry a flute. Prove it.'],post:['You fight for them, not for money. I was wrong about you.','Look at this label I took off a smuggler\'s crate last week: a small fish and the letters "MK".','The same mark as the crates you seized in Sabah? Then the warehouse downriver is the heart of it.','First, help me in the Annamite Hills. Snares there kill saola by accident. Win three fights there and we move on the warehouse.']},
+leman:{n:'Pak Leman, the Collector',zone:'gudang',por:LEMAN2,foes:[['tenggiling',37,1],['kongkang',38,2],['kelisa',39,2],['gading',40,2],['tuntong',41,2]],pre:['Eh, Penjaga. You came all this way just to buy supplies?','Of course it is me. Who else could walk into every forest without anyone asking questions?','Every snare you cut, I sold the gangs another. Every Ubat you bought paid for another crate.','And every time you rested, I knew which trails the rangers had stopped watching.','These beasts are already sold. You will not take them from me.'],post:['...Enough. You were always too good at this.','You think I am the end of it? I am only the collector. The Broker pays for everything.','She is waiting for a very special cargo from Java. You will never reach her in time.']},
+yosef:{n:'Ranger Yosef',zone:'savana',por:YOSEF,foes:[['komodo',48,2],['kakatua',49,2],['lang',49,1],['komodo',51,2]],pre:['Welcome to Komodo. Stay on the path, and stay behind me.','These dragons were here long before any of us. They do not care how many badges you carry.','Show me your beasts can stand their ground.'],post:['Good. Very good.','Last night my patrol saw a boat from that rusty ship. They were loading a crate with air holes, marked "Ujung Kulon".','Ujung Kulon, in Java, is the last home of the Javan rhino. Only around fifty are left.','If there is a rhino calf in that crate, we move tonight.']},
+leman2:{n:'Pak Leman',zone:'kapal',por:LEMAN2,foes:[['ular',53,1],['kelisa',54,2],['buaya',54,1]],pre:['You again! This is not your forest, Penjaga!','The Broker promised me a house in the city when this cargo is sold. One last job.'],post:['...Go, then. She is below deck.']},
+broker:{n:'The Broker',zone:'kapal',por:BROKER,foes:[['dahan',55,1],['kakatua',56,2],['saola',56,2],['komodo',57,2],['belang',58,2]],pre:['So this is the Penjaga. Leman said you were small.','Do you know what the last of anything is worth? Everything.','A saola from the Annamites. A tiger from the Peninsula. A rhino calf from Java. My buyers have waited years.','Put down the flute, child. Nobody beats a market.'],post:['...Impossible.','Very well. Some buyers will be disappointed tonight.']}});
+const BOSS=['ceo','linh','leman','yosef','leman2','broker'];
+const REG={1:{n:'Peninsular Malaysia',hub:'kampung'},2:{n:'Sabah',hub:'rumah'},3:{n:'The Mekong',hub:'apung'},4:{n:'Sulawesi and Komodo',hub:'bugis'}};
+const regOpen=r=>r===1||(r===2&&S.prog.elder)||(r===3&&S.prog.ceo)||(r===4&&S.prog.leman);
+const COND={L:12,R:30,U:50,D:42,C:85};
+/* journal info: pop, trend, where, threats, diet, name */
+const INFO={
+belang:['Fewer than 150 in the wild','Decreasing','Peninsular Malaysia and southern Thailand','Wire snares, poaching and forest loss','Deer, wild cattle and other large prey','"Belang" means "striped".'],
+beruang:['Unknown, but falling','Decreasing','Mainland Southeast Asia, Sumatra and Borneo','Forest loss, the pet trade and poaching','Insects, honey and fruit','"Beruang madu" means "honey bear".'],
+cipan:['Unknown, but falling','Decreasing','Peninsular Malaysia, southern Thailand, Myanmar and Sumatra','Forest loss and road accidents','Leaves, twigs and fruit','Cipan is the Malay name for the tapir; it is also called tenuk.'],
+tenggiling:['Unknown, falling fast','Decreasing','Southeast Asia, from Myanmar to Borneo and Java','Trafficking for its scales and meat','Ants and termites','Tenggiling is the Malay word for pangolin.'],
+gajah:['About 1,000','Decreasing','Northern Borneo: Sabah and north Kalimantan','Plantations cutting up its forest, and conflict with people','Grasses, palms, bark and fruit','"Gajah kerdil" means "pygmy elephant".'],
+duyung:['Unknown','Not well known','Warm coastal seas from East Africa to Australia','Fishing nets, boat strikes and seagrass loss','Seagrass','"Puteri duyung" is the Malay mermaid.'],
+buaya:['Large and widespread','Not threatened','Coasts and rivers from India to northern Australia','Habitat loss in some places','Fish, birds and mammals','Buaya is the Malay word for crocodile.'],
+ular:['Large and widespread','Not threatened','South and Southeast Asia','Skin trade and road kills','Mammals and birds','Ular sawa is the Malay name for pythons.'],
+enggang:['Unknown, but falling','Decreasing','Peninsular Malaysia, Sumatra, Java and Borneo','Hunting and loss of big nesting trees','Fruit, especially figs','Sarawak is "Bumi Kenyalang", the Land of the Hornbills.'],
+lang:['Large and widespread','Not threatened','South Asia to Australia','Wetland and mangrove loss','Fish, crabs and scraps','"Lang" is short for "helang", meaning eagle or kite.'],
+kancil:['Large and widespread','Not threatened','Southeast Asia','Hunting and forest loss','Fallen fruit and leaves','Sang Kancil is the clever hero of Malay fables.'],
+kongkang:['Unknown, falling fast','Decreasing','Peninsular Malaysia, southern Thailand and Sumatra','The pet trade and forest loss','Tree gum, nectar and insects','Kongkang is a Malay name for the slow loris.'],
+kubung:['Large and widespread','Not threatened','Southeast Asia','Forest loss','Young leaves, buds and flowers','Kubung is the Malay name for the colugo.'],
+binturong:['Unknown, but falling','Decreasing','South and Southeast Asia','Forest loss and the pet trade','Mostly fruit, especially figs','Also called the bearcat, though it is neither.'],
+dahan:['Unknown, but falling','Decreasing','Sumatra and Borneo','Forest loss and poaching','Monkeys, deer and birds','"Harimau dahan" means "branch tiger".'],
+bangkatan:['Unknown, but falling','Decreasing','Borneo only','Loss of riverside and mangrove forest','Young leaves, seeds and unripe fruit','In Malay it is also called "monyet Belanda", the Dutch monkey.'],
+orangutan:['Unknown, falling fast','Decreasing','Borneo only','Forest loss, fires and hunting','Fruit, leaves and bark','"Orang hutan" means "person of the forest".'],
+gading:['Unknown, falling fast','Decreasing','Peninsular Malaysia, southern Thailand, Sumatra and Borneo','Hunting for its solid casque','Fruit, especially figs','"Enggang gading" means "ivory hornbill".'],
+saola:['Probably fewer than 100','Decreasing','Annamite Mountains of Vietnam and Laos','Snares set for other animals','Leaves and plants along forest streams','Its nickname is the "Asian unicorn".'],
+patin:['Unknown, very low','Decreasing','The Mekong River basin','Fishing, dams and river changes','Algae and plants','"Patin" is the Malay name for shark catfish; "raksasa" means giant.'],
+pesut:['Small: each river holds only tens to low hundreds','Decreasing','Coasts and rivers of South and Southeast Asia','Gill nets, dams and pollution','Fish and crustaceans','"Pesut" is its name in Indonesia, where some live in the Mahakam River.'],
+sekendi:['About 345 (2012 estimate)','Decreasing','Northern Cambodia, with a few in Laos and Vietnam','Hunting, disturbance and forest loss','Eels, frogs, insects and crustaceans','Sekendi is a Malay word for ibis; "raya" means great.'],
+tuntong:['Fewer than 500 adults','Decreasing','Cambodia and Peninsular Malaysia','Egg collection, sand mining and dams','Water plants, leaves and fruit','Tuntong is the Malay name for river terrapins.'],
+kelisa:['Unknown','Decreasing','Southeast Asia, from Cambodia to Borneo','Capture for the aquarium trade, and swamp loss','Insects, fish and small animals','Kelisa is the Malay name; it is often called the dragonfish.'],
+komodo:['A few thousand','Stable but at risk','Komodo National Park and Flores, Indonesia','Rising seas shrinking its islands, and habitat loss','Deer, buffalo and carrion','Biawak means monitor lizard; Komodo is its island.'],
+anoa:['Unknown, but falling','Decreasing','Sulawesi and Buton, Indonesia','Hunting and forest loss','Grass, ferns, leaves and fruit','Anoa is its local name; it is also called the dwarf buffalo.'],
+kerahantu:['Unknown','Decreasing','North-eastern Sulawesi','Forest loss and farming','Insects and small animals: only live prey','"Kera hantu" means "ghost monkey"; locally it is called wusing.'],
+kuskus:['Unknown, but falling','Decreasing','Sulawesi and nearby islands','Hunting, the pet trade and forest loss','Young leaves','Kuskus is the Indonesian name for cuscus.'],
+maleo:['8,000 to 14,000','Decreasing','Sulawesi and Buton, Indonesia','Egg collection and loss of nesting grounds','Fruit, seeds, snails and insects','The name comes from the Malay of eastern Indonesia.'],
+kakatua:['1,200 to 2,000','Decreasing','Eastern Indonesia and Timor-Leste','Trapping for the cage-bird trade','Seeds, fruit and flowers','Kakatua is the Malay word that gave English "cockatoo".'],
+seladang:['Unknown, but falling','Decreasing','South and Southeast Asia, including Peninsular Malaysia','Hunting, disease from cattle and forest loss','Grass, bamboo and leaves','Seladang is the Malay name for the gaur.'],
+kuang:['Unknown, but falling','Decreasing','Peninsular Malaysia, Sumatra and Borneo','Snares, hunting and forest loss','Fallen fruit, seeds and insects','Its English name comes from Argus, the hundred-eyed giant of Greek myth.'],
+belangkas:['Unknown','Not well known','Coasts from India to the South China Sea','Harvesting, coastal development and pollution','Worms, clams and small animals in the mud','Belangkas is the Malay name for horseshoe crabs.'],
+keluang:['Unknown, but falling','Decreasing','Southeast Asia, from Malaysia to the Philippines and Timor','Hunting and loss of roosting trees','Fruit, nectar and flowers','Keluang is the Malay name for flying foxes.'],
+memerang:['Unknown, very low','Decreasing','Southeast Asia, from Cambodia to Sumatra and Borneo','Wetland loss and the pet trade','Mostly fish','Memerang is the Malay word for otter.']};
+/* trivia: [species or '', level 1|2, question, correct answer, wrong, wrong, wrong, explanation] */
+const QUIZ=[
+['belang',1,'Roughly how many Malayan tigers did Malaysia\'s first national tiger survey (2016–2020) find in the wild?','Fewer than 150','About 500','About 1,200','About 3,000','The survey found fewer than 150. Wire snares are one of the biggest threats.'],
+['belang',1,'If you could shave a tiger, what would you see?','Stripes on its skin too','Plain orange skin','Spotted pink skin','Black skin all over','A tiger\'s stripes are in its skin as well as its fur.'],
+['belang',2,'What is the scientific name of the Malayan tiger?','Panthera tigris jacksoni','Panthera tigris sumatrae','Panthera tigris corbetti','Panthera pardus malaya','It was named after the tiger conservationist Peter Jackson.'],
+['beruang',1,'What makes the sun bear stand out among bears?','It is the smallest bear species','It is the only bear that hibernates','It has no claws','It eats only fish','The sun bear is the smallest of the world\'s bears.'],
+['beruang',1,'Why does a sun bear have such a long tongue?','To lick honey and insects out of tree holes','To cool down in the heat','To groom its cubs','To catch fish','Its long tongue reaches deep into bees\' nests and termite tunnels.'],
+['beruang',2,'What is true about the pale patch on a sun bear\'s chest?','Every bear\'s patch has a different shape','It glows in moonlight','Only males have it','It turns black with age','Like a fingerprint, the chest patch is different on every bear.'],
+['cipan',1,'How do Malayan tapir calves look different from adults?','They are brown with pale stripes and spots','They are pure white','They have no trunk','They are black with a red mane','The pattern hides them in dappled light, and fades as they grow.'],
+['cipan',2,'The tapir\'s closest living relatives are...','Horses and rhinos','Bears and pandas','Elephants and dugongs','Deer and cattle','Tapirs are odd-toed hoofed mammals, like horses and rhinos.'],
+['cipan',1,'Which part of a tapir works like a short trunk?','Its nose and upper lip','Its tail','Its tongue','Its front hoof','Its snout and lip are joined into a flexible trunk for grabbing leaves.'],
+['tenggiling',1,'What are pangolin scales made of?','Keratin, like your fingernails','Bone','Chitin, like insect shells','Tooth enamel','The scales are keratin, the same as fingernails. They have no medical power.'],
+['tenggiling',1,'How many teeth does a pangolin have?','None','Four','About twenty','Forty-four','It swallows ants and termites whole, and small stones in its stomach help grind them.'],
+['tenggiling',2,'In 2016, CITES moved all eight pangolin species to Appendix I. What does that mean?','International commercial trade in them is banned','They can be farmed for trade','They were declared extinct in the wild','Only zoos may hunt them','Appendix I bans international commercial trade.'],
+['gajah',1,'Roughly how many Bornean elephants are thought to remain?','About 1,000','About 100','About 10,000','About 50,000','Only about a thousand remain, mostly in Sabah.'],
+['gajah',2,'Which statement about Asian elephant tusks is true?','Only some males grow long tusks','All Asian elephants have tusks','Only females grow tusks','Tusks grow back if broken off','Females and many males have only small tushes, or none.'],
+['duyung',1,'What does a dugong mainly eat?','Seagrass','Jellyfish','Small fish','Coral','Dugongs graze on seagrass meadows, which is why seagrass loss hurts them.'],
+['duyung',2,'The dugong\'s closest living relative on land is the...','Elephant','Hippo','Walrus','Seal','Dugongs and manatees share an ancestor with elephants.'],
+['buaya',1,'What is the largest living reptile?','Saltwater crocodile','Komodo dragon','Leatherback turtle','Reticulated python','The saltwater crocodile is the largest living reptile.'],
+['buaya',1,'Why do crocodiles often lie with their mouths wide open?','To let heat escape and cool down','To catch flies','To show they are asleep','To dry their teeth','Gaping helps them lose heat.'],
+['ular',1,'The reticulated python holds which record?','Longest snake in the world','Most venomous snake','Fastest snake','Heaviest snake','It is the longest snake; the green anaconda is heavier.'],
+['ular',2,'How does a python kill its prey?','Squeezing until the blood stops flowing','With venom','By drowning it','With an electric shock','Constriction stops blood flow to the heart and brain.'],
+['enggang',1,'While nesting, what does a female hornbill do?','Seals herself inside a tree hole','Builds a nest on the ground','Lays eggs in another bird\'s nest','Nests in caves with bats','She seals the hole with mud and droppings; the male feeds her through a slit.'],
+['enggang',1,'Sarawak is known as "Bumi Kenyalang". What does that mean?','Land of the Hornbills','Land of the Rivers','Land of the Longhouses','Land below the Wind','"Land below the Wind" is Sabah\'s nickname.'],
+['lang',1,'One popular story says Langkawi was named after which bird?','The Brahminy kite','The rhinoceros hornbill','The great argus','The kingfisher','"Helang" (eagle) plus "kawi", said to mean reddish-brown.'],
+['lang',1,'How does a Brahminy kite usually catch food?','Snatching it from the water\'s surface','Diving deep underwater','Chasing bats at night','Digging up worms','It swoops low and grabs fish and crabs from the surface.'],
+['kancil',1,'The mousedeer is not a true deer. Which feature shows this?','No antlers; males have tusk-like teeth instead','It lays eggs','It has a pouch','It has webbed feet','Mousedeer belong to their own ancient family.'],
+['kancil',1,'The lesser mousedeer is one of the world\'s smallest...','Hoofed mammals','Primates','Rodents','Marsupials','An adult can weigh about as much as a rabbit.'],
+['kongkang',1,'Where does a slow loris make its venom?','In a gland on its upper arm','In its tail','In its tongue','In its eyes','It licks the gland and mixes the toxin with its saliva.'],
+['kongkang',2,'Why are slow lorises so often trafficked?','For the pet trade, fuelled by "cute" videos','For their fur','For racing','For their eggs','Traders often cut out their teeth, which can kill them.'],
+['kubung',1,'The colugo is often called a "flying lemur". What is true?','It is not a lemur and cannot truly fly','It is a real lemur','It flies like a bat','It is a type of squirrel','It glides on a wide skin membrane.'],
+['kubung',2,'Colugos are most closely related to which group?','Primates','Bats','Squirrels','Marsupials','Studies place colugos as the closest living relatives of primates.'],
+['binturong',1,'A binturong is famous for smelling like...','Buttered popcorn','Durian','Fresh rain','Pandan','The scent comes from 2-AP, the same compound that gives popcorn its smell.'],
+['binturong',1,'What can a binturong do with its tail?','Grip branches like an extra hand','Glow at night','Shed it to escape','Store fat for winter','It has a gripping tail, which is rare among carnivores.'],
+['dahan',1,'What is special about the clouded leopard\'s canine teeth?','The longest of any living cat for its size','They grow back every year','It has none','They are venomous','Its canines are the longest of any living cat relative to body size.'],
+['dahan',2,'How can a clouded leopard climb down a tree?','Head first, turning its ankles backwards','Tail first','It always jumps','It slides down vines','Flexible ankles let it climb down head first and hang from branches.'],
+['bangkatan',1,'Where does the proboscis monkey live in the wild?','Only on Borneo','Sumatra','Peninsular Malaysia','Java','It is found only on Borneo.'],
+['bangkatan',2,'Why does the proboscis monkey have a pot belly?','Its stomach has chambers that ferment leaves','It stores water','It is always full of fruit','It swallows air to float','Bacteria in its chambered stomach break down tough leaves.'],
+['orangutan',1,'What does "orang hutan" mean?','Person of the forest','King of the trees','Red monkey','Old man of the river','"Orang" means person and "hutan" means forest.'],
+['orangutan',2,'Orangutans have one of the longest gaps between births of any mammal. About how long?','7 to 8 years','1 year','3 years','15 years','Studies of wild orangutans found an average gap of about 7.6 years.'],
+['gading',1,'How is the helmeted hornbill\'s casque different from other hornbills\'?','It is solid, not hollow','It falls off every year','It is soft like rubber','It is made of feathers','Traffickers call the solid casque "red ivory".'],
+['gading',2,'In which year was the helmeted hornbill uplisted to Critically Endangered?','2015','1995','2005','2022','Hunting for its casque drove it to Critically Endangered in 2015.'],
+['saola',2,'In which year did science first describe the saola?','1992','1972','1985','2005','It was unknown to science until 1992.'],
+['saola',2,'The saola looks like an antelope, but it is more closely related to...','Wild cattle','Antelopes','Deer','Goats','It sits in the same group as wild cattle.'],
+['saola',2,'When was the last confirmed photograph of a wild saola taken?','2013','1998','2008','2021','There has been no conclusive record since 2013. Snares set for other animals are its main threat.'],
+['patin',2,'How heavy was the record Mekong giant catfish caught in Thailand in 2005?','293 kg','93 kg','150 kg','600 kg','It was nearly 2.7 metres long, as heavy as a grizzly bear.'],
+['patin',2,'What does an adult Mekong giant catfish mainly eat?','Algae and plants','Other fish','Birds','Only snails','Young ones eat plankton, but adults become plant-eaters.'],
+['patin',2,'Adult Mekong giant catfish are unusual for such big fish because they have...','No teeth and almost no barbels','Electric organs','Venomous spines','Lungs for breathing air','Young fish have teeth and barbels, but lose them as they grow.'],
+['pesut',2,'What kills most Irrawaddy dolphins in the Mekong?','Getting tangled in gill nets','Shark attacks','Disease from cattle','Lightning','Gill nets hang across the river like curtains.'],
+['pesut',1,'What is unusual about an Irrawaddy dolphin\'s head?','It is round, with no beak','It has a long sword','It has tusks','It has a crest of hair','Its blunt, rounded head makes it look a little like a small beluga.'],
+['pesut',2,'In Indonesia, a population of pesut lives in which river?','The Mahakam','The Musi','The Kapuas','The Brantas','The Mahakam dolphins of East Kalimantan are among the most threatened.'],
+['sekendi',2,'The giant ibis is the national bird of which country?','Cambodia','Thailand','Laos','Vietnam','It is Cambodia\'s national bird, and the largest ibis in the world.'],
+['sekendi',2,'Roughly how many giant ibises were estimated in 2012?','About 345','About 3,450','About 34,500','About 35','Only about 345 were thought to remain.'],
+['tuntong',2,'What is the southern river terrapin\'s nickname in Cambodia?','The Royal Turtle','The Temple Turtle','The Golden Turtle','The River King','Cambodia declared it the national reptile.'],
+['tuntong',2,'Roughly how many adult southern river terrapins survive?','Fewer than 500','About 5,000','About 50,000','Fewer than 20','Only two well-protected nesting areas remain in the wild.'],
+['tuntong',1,'What does the southern river terrapin mainly eat?','Water plants, leaves and fruit','Only fish','Insects','Dead animals','It is mostly a plant-eater.'],
+['kelisa',2,'After spawning, what does a male Asian arowana do with the eggs?','Carries them in his mouth','Buries them in sand','Sticks them to leaves','Guards a bubble nest','The young stay in his mouth for weeks after hatching.'],
+['kelisa',1,'Why do Asian arowanas sell for such high prices?','Some people believe they bring good luck','Their scales are real gold','They can talk','They live for 300 years','Its "lucky" reputation drives the trade.'],
+['kelisa',2,'In which CITES appendix is the Asian arowana listed?','Appendix I','Appendix II','Appendix III','It is not listed','Appendix I bans international commercial trade in wild fish.'],
+['komodo',2,'Why was the Komodo dragon moved from Vulnerable to Endangered in 2021?','Rising seas will shrink its island home','A new disease','Hunting for leather','A volcanic eruption','Models predict its habitat will shrink by at least 30% in 45 years.'],
+['komodo',1,'Where do wild Komodo dragons live?','Komodo National Park and Flores','All over Sulawesi','Borneo and Java','Northern Australia','It lives only on a few islands in Indonesia.'],
+['komodo',2,'A female Komodo dragon can sometimes lay fertile eggs without a male. This is called...','Parthenogenesis','Metamorphosis','Hibernation','Photosynthesis','Zoos have recorded females producing young with no male present.'],
+['anoa',2,'The anoa is also known as the...','Dwarf buffalo','Pygmy deer','Forest horse','Mountain goat','Anoa are miniature relatives of the water buffalo.'],
+['anoa',2,'Wild anoa live only in...','Sulawesi and Buton','Borneo','Java','The Philippines','Both anoa species are found only on Sulawesi and nearby islands.'],
+['kerahantu',1,'Each of a tarsier\'s eyes is about as big as its...','Brain','Stomach','Heart','Whole head','Its eyes are so big they cannot move, so it turns its head instead.'],
+['kerahantu',2,'What do tarsiers eat?','Only live animal prey, such as insects','Fruit and nectar','Leaves','Tree sap','Tarsiers are the only primates that eat nothing but live prey.'],
+['kerahantu',2,'How far can a tarsier turn its head?','About 180 degrees each way','Not at all','About 45 degrees','A full 360 degrees','It can look almost straight behind itself.'],
+['kuskus',1,'The bear cuscus is a marsupial. What does that mean?','Its young grow in a pouch','It lays eggs','It has no fur','It can glide','Sulawesi is the westernmost home of marsupials.'],
+['kuskus',2,'Unlike other cuscuses, when is the bear cuscus active?','During the day','Only at night','Only underground','Only in water','It is believed to be the only cuscus that is active by day.'],
+['maleo',2,'How does a maleo keep its eggs warm?','It buries them in sand heated by the sun or volcanoes','It sits on them for 70 days','It carries them under its wings','It lays them in termite mounds','The parents bury the egg and never return.'],
+['maleo',2,'A maleo egg is about how many times bigger than a chicken egg?','Five times','Twice','Ten times','Twenty times','Its huge egg lets the chick hatch almost fully grown.'],
+['maleo',2,'What can a maleo chick do on the day it hatches?','Dig out of the sand and fly','Nothing: it is blind for weeks','Swim out to sea','Call its mother to feed it','Megapode chicks are the most mature of any bird at hatching.'],
+['maleo',2,'Why was the maleo uplisted to Critically Endangered in 2021?','People collect its eggs to eat','Volcanoes destroyed its forest','A bird flu outbreak','Cats on its islands','More than two-thirds of its known nesting grounds have been abandoned.'],
+['kakatua',2,'What is the main reason the yellow-crested cockatoo declined?','Trapping for the cage-bird trade','Volcanic eruptions','Competition with crows','Cold weather','It fell by more than 80% in three generations because of trapping.'],
+['kakatua',2,'About how many yellow-crested cockatoos remain in the wild?','1,200 to 2,000','About 100','About 20,000','About 200,000','Illegal trapping continues even though trade was banned in 1994.'],
+['kakatua',1,'The English word "cockatoo" comes from which language?','Malay','Portuguese','Dutch','Javanese','It comes from the Malay word "kakatua".'],
+['seladang',1,'The seladang, or gaur, is the world\'s...','Largest species of wild cattle','Smallest buffalo','Fastest antelope','Only striped cow','A big bull can stand around two metres at the shoulder.'],
+['seladang',1,'What colour are an adult gaur\'s lower legs?','White, like socks','Red','Striped','Black','The white "socks" stand out against its dark coat.'],
+['kuang',1,'Where does the great argus get its English name?','Argus, a hundred-eyed giant of Greek myth','A Roman emperor','A ship\'s captain','A Malay sultan','The many eye-spots on its wings reminded naturalists of Argus.'],
+['kuang',1,'What does a male great argus do to win a mate?','Clears a dancing floor and fans open its wings','Builds a tower of sticks','Sings in caves at night','Brings her a fish','He keeps his patch of forest floor spotless for display.'],
+['belangkas',1,'What colour is horseshoe crab blood?','Blue','Green','Yellow','Bright red','It uses copper, not iron, to carry oxygen.'],
+['belangkas',1,'Horseshoe crabs are more closely related to...','Spiders and scorpions','Crabs and lobsters','Snails','Sea urchins','Despite the name, they are not true crabs.'],
+['belangkas',2,'How many of the world\'s four horseshoe crab species live in Malaysia?','Three','One','Two','All four','Three of the four species are found in Malaysian waters.'],
+['keluang',1,'How does a large flying fox find its way?','Mostly by eyesight, not echolocation','Only by echolocation','By the Earth\'s magnetic field','By smelling rivers','Like other flying foxes, it relies on its keen eyes.'],
+['keluang',1,'Why do forests need flying foxes?','They spread seeds and pollinate flowers','They eat all the pests','They dig waterholes','They scare away tigers','Flying foxes can carry seeds far from the parent tree.'],
+['keluang',2,'A large flying fox\'s wingspan can reach more than...','1.5 metres','50 cm','80 cm','3 metres','It is one of the largest bats in the world.'],
+['memerang',1,'How did the hairy-nosed otter get its name?','Its nose pad is covered in hair','It has long whiskers','It has hairy feet','It has a hairy tail','In most otters the nose pad is bare skin.'],
+['memerang',2,'In which year was the hairy-nosed otter thought to be extinct, before it was found again?','1998','1958','1978','2018','Camera traps later found it in several countries.'],
+['',1,'What does CITES control?','International trade in wild animals and plants','Hunting seasons in Malaysia','Zoo animal welfare','Logging licences','More than 180 countries have signed it.'],
+['',1,'Which Red List category comes just before "Extinct in the Wild"?','Critically Endangered','Endangered','Vulnerable','Near Threatened','Critically Endangered is the highest risk for species still in the wild.'],
+['',2,'Which law protects wildlife in Peninsular Malaysia?','Wildlife Conservation Act 2010','Forest Act 1950','Fisheries Act 1985','Wildlife Act 1972','Sabah and Sarawak have their own wildlife laws.'],
+['',2,'Which law protects wildlife in Sabah?','Wildlife Conservation Enactment 1997','Wildlife Conservation Act 2010','Wild Life Protection Ordinance 1998','Protection of Wildlife Act 1972','The 1998 ordinance is Sarawak\'s law.'],
+['',1,'In which year did Malaysia\'s last Sumatran rhino die?','2019','2009','2015','2023','Iman died in Sabah in 2019.'],
+['',1,'What is a wildlife corridor?','A strip of habitat linking forest patches','A road for safari tours','A fence around a park','A walkway in a zoo','Corridors let animals move between forests to find food and mates.'],
+['',2,'What does Malaysia\'s Central Forest Spine plan aim to do?','Reconnect the main forests of the Peninsula','Build a highway through the forest','Plant oil palm on hills','Fence off every national park','It plans corridors between the large forest blocks.'],
+['',2,'What does RSPO stand for?','Roundtable on Sustainable Palm Oil','Rainforest Society for Protected Orangutans','Regional Standard for Palm Oil','Rural Scheme for Plantation Owners','It certifies palm oil produced under stricter rules.'],
+['',1,'Which is Malaysia\'s oldest national park?','Taman Negara','Endau-Rompin','Kinabalu Park','Bako National Park','It began in 1938 as King George V National Park.'],
+['',1,'Endau-Rompin National Park lies across which two states?','Johor and Pahang','Perak and Kedah','Pahang and Terengganu','Johor and Melaka','The park sits on the border of Johor and Pahang.'],
+['',2,'In which year did Tasik Chini become a UNESCO Biosphere Reserve?','2009','1989','1999','2019','It is Malaysia\'s first UNESCO biosphere reserve.'],
+['',1,'In which year did Kinabalu Park become a UNESCO World Heritage Site?','2000','1990','2008','2014','It was listed in 2000 for its extraordinary plant life.'],
+['',1,'What is one of the biggest killers of Malayan tigers today?','Wire snares set by poachers','Disease','Car accidents','Fights with elephants','Rangers remove thousands of snares from the forest.'],
+['',2,'What do rangers mean by "bycatch" in snares?','Animals caught that the poacher was not after','Fish caught in nets','Animals rescued by rangers','Snares removed by rangers','Saola are often killed as bycatch in snares set for other animals.'],
+['',1,'What should you do if you see a wild animal for sale as a pet?','Report it to the wildlife authorities','Buy it to rescue it','Release it in a park yourself','Ignore it','Buying it, even to "rescue" it, pays the traffickers.'],
+['',2,'Where do wild Javan rhinos survive today?','Only in Ujung Kulon National Park, Java','Taman Negara, Malaysia','Kinabatangan, Sabah','Cat Tien, Vietnam','The last Javan rhino in Vietnam was shot by poachers in 2010.'],
+['',2,'Roughly how many Sumatran rhinos are left?','Between 34 and 47','About 400','About 1,000','About 5','All of them are in Indonesia.']];
+
+const T3=['Pesut and patin are Air beasts. Bring Tanah to the rapids.','The saola is shy. A long win streak brings rare beasts out of hiding.','Smart bosses switch beasts when they are losing the matchup. Watch for it.','Every right trivia answer adds a fact to your journal.'];
+const T4=['Komodo dragons and maleo are Api beasts. Air douses them.','Bosses here carry Ubat Akar, and they will use it.','Flying foxes and tarsiers come out at night.','Elite rematches and the Rimba Trial grow with your level cap.'];
+const HFACTS=['Javan rhinos have a single horn, and many females have only a small bump.','Wild Javan rhinos survive in only one place: Ujung Kulon, on the western tip of Java.','A tsunami, or an eruption of Anak Krakatau nearby, could threaten the whole population at once.','Poaching between 2019 and 2023 wiped out about a third of the Javan rhinos in Ujung Kulon.','Rangers hope to start a second population somewhere else, so one disaster cannot wipe them all out.','The last Javan rhino on mainland Asia was shot by poachers in Vietnam in 2010.'];
+const AMBP=()=>S.region%2===0?'art/por_enforcer.png':'art/por_poacher.png';
+
 
 /* ================= PIXEL TOOLS ================= */
 const PAL={k:'#141018',y:'#f0c040',o:'#c07820',w:'#fff8e0',g:'#58b050',G:'#2c6830',r:'#d04040',b:'#4080d0',B:'#90d0f8',s:'#8a5a30',S:'#c89458',p:'#e888b8',P:'#a050a0',e:'#8890a0'};
@@ -542,10 +761,13 @@ function titleBg(){SEED=5;const W=96,H=170;return makePx(W,H,(R)=>{sky(R,W,H,'#1
 
 /* ================= STATE ================= */
 let S=null,UID=Date.now();
-function newState(){return migrate({team:[mkMon('belang',5,0,[1.04,1,1.06,1,1.02])],box:[],items:{ubat:3},rm:50,prog:{},seen:{belang:1},bonded:{belang:1},sel:'kampung',snd:true,region:1})}
+function newState(){return migrate({team:[mkMon('belang',5,0,[1.04,1,1.06,1,1.02])],box:[],items:{ubat:5},rm:50,prog:{},seen:{belang:1},bonded:{belang:1},sel:'kampung',snd:true,region:1})}
 function migrate(o){if(!o)return o;o.prog=Object.assign({endau:0,bakau:0,kem:0,elder:false,sungai:0,poacher:false,odu:false,ceo:false,rhino:false,elite:{}},o.prog||{});o.region=o.region||1;
  if(o.items)delete o.items.azimat;o.items=Object.assign({ubat:0},o.items);o.mats=o.mats||{};o.gear=o.gear||[];o.tools=o.tools||{teropong:1};o.kit=o.kit||['teropong'];
  if(o.tunes===undefined)o.tunes=1+(o.prog.elder?1:0)+(o.prog.odu?1:0);o.streak=o.streak||0;o.clock=o.clock||0;o.bounties=o.bounties||[];o.pc=o.pc||'boy';o.spd=o.spd||1;o.trial=o.trial||{best:0};o.chests=Object.assign({c:0,u:0,r:0,l:0},o.chests||{});
+ o.prog=Object.assign({paya:0,lubuk:0,annam:0,rimbasul:0,pantai:0,linh:false,leman:false,yosef:false,leman2:false,broker:false},o.prog);o.qz=Object.assign({st:0,best:0,right:0,seen:[]},o.qz||{});o.facts=o.facts||{};o.explores=o.explores||0;if(o.qday===undefined)o.qday=-99;
+ if(o.prog.leman&&!o.gear.some(g=>g.id==='kainKrama'))o.gear.push({id:'kainKrama',lv:1,uid:UID++});if(o.prog.yosef&&!o.gear.some(g=>g.id==='layarPinisi'))o.gear.push({id:'layarPinisi',lv:1,uid:UID++});
+ o.tunes=Math.max(o.tunes,1+(o.prog.elder?1:0)+(o.prog.odu?1:0)+(o.prog.leman?1:0)+(o.prog.yosef?1:0));
  if(o.prog.elder&&!o.gear.some(g=>g.id==='batuEmbun'))o.gear.push({id:'batuEmbun',lv:1,uid:UID++});if(o.prog.odu&&!o.gear.some(g=>g.id==='rantaiManik'))o.gear.push({id:'rantaiManik',lv:1,uid:UID++});
  o.team.concat(o.box||[]).forEach(m=>{if(m.stg===undefined){m.stg=m.myth?1:0;delete m.myth}if(!m.iv)m.iv=[1,1,1,1,1];if(!m.tr)m.tr=pick(TRK);if(m.bond===undefined)m.bond=0;m.eq=m.eq||{};if(!m.known){m.known=learnable(m);m.set=defaultSet(m)}});return o}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -561,19 +783,19 @@ function mkMon(sp,lvl,stage=0,iv,wild){const m={sp,lvl,xp:0,stg:stage,iv:iv||rol
 const gearBy=uid=>S&&S.gear.find(g=>g.uid===uid);
 function gearOn(m,id){if(!m.eq)return 0;for(const k of ['h','p']){const g=gearBy(m.eq[k]);if(g&&g.id===id)return g.lv}return 0}
 function statMul(m){const r=[1,1,1,1,1];const mul=(i,v)=>r[i]*=v;const T=TRAITS[m.tr];if(T)T.m.forEach((v,i)=>mul(i,v));
- if(m.cv)r.forEach((_,i)=>mul(i,1.05));if(m.reg==='B'){mul(1,1.05);mul(2,.97)}if((m.bond||0)>=100)r.forEach((_,i)=>mul(i,1.05));
+ if(m.cv)r.forEach((_,i)=>mul(i,1.05));if(m.bx)r.forEach((_,i)=>mul(i,m.bx));if(m.reg==='B'){mul(1,1.05);mul(2,.97)}if((m.bond||0)>=100)r.forEach((_,i)=>mul(i,1.05));
  if(m.eq)['h','p'].forEach(k=>{const g=gearBy(m.eq[k]);if(!g)return;const L=g.lv;
-  if(g.id==='batik')mul(3,1+[.06,.1,.15][L-1]);if(g.id==='mengkuang')mul(1,1+[.06,.1,.15][L-1]);if(g.id==='saga')mul(2,1+[.05,.08,.12][L-1]);if(g.id==='rantaiManik')r.forEach((_,i)=>mul(i,1.06));
+  if(g.id==='batik')mul(3,1+[.06,.1,.15][L-1]);if(g.id==='mengkuang')mul(1,1+[.06,.1,.15][L-1]);if(g.id==='saga')mul(2,1+[.05,.08,.12][L-1]);if(g.id==='rantaiManik')r.forEach((_,i)=>mul(i,1.06));if(g.id==='layarPinisi')mul(2,1.06);
   if(g.v&&GVAR[g.v])mul(GVAR[g.v].s,1.04)});return r}
 function st(m){const k=STK[stg(m)],M=statMul(m),b=SP[m.sp].b.map((v,i)=>v*k*m.iv[i]*M[i]),L=m.lvl;
  return{atk:Math.floor(2*b[0]*L/100)+5,def:Math.floor(2*b[1]*L/100)+5,spd:Math.floor(2*b[2]*L/100)+5,hp:Math.floor(2*b[3]*L/100)+L+10,spi:b[4]}}
-const spiMul=m=>Math.min(1.6,(.7+st(m).spi/200)*(1+[0,.15,.25,.35][gearOn(m,'akarGaharu')]));
+const spiMul=m=>Math.min(1.8,(.7+st(m).spi/200)*(1+[0,.15,.25,.35][gearOn(m,'akarGaharu')])*(gearOn(m,'layarPinisi')?1.3:1));
 const nm=m=>SP[m.sp].nm[stg(m)];
 const types=m=>[SP[m.sp].t].concat(m.t2?[m.t2]:[]);
 const movesOf=m=>(m.set&&m.set.length?m.set:defaultSet(m));
 const canStage2=sp=>['R','L'].includes(SP[sp].rar)&&SP[sp].nm.length>2;
-const badges=()=>(S.prog.elder?1:0)+(S.prog.odu?1:0);
-const lvCap=()=>[20,30,40][badges()];
+const badges=()=>(S.prog.elder?1:0)+(S.prog.odu?1:0)+(S.prog.leman?1:0)+(S.prog.yosef?1:0);
+const lvCap=()=>[20,30,40,50,60][badges()];
 const need=L=>8*L+12;
 const tchip=t=>`<span class="chip" style="background:${TYPES[t]}">${t}</span>`;
 const tchips=m=>types(m).map(tchip).join(' ');
@@ -627,12 +849,12 @@ function sfx(k){if(!AU.ctx||!S||!S.snd)return;const t=AU.ctx.currentTime+.01;
 /* ================= UI HELPERS ================= */
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));show.cur=id}
 function toast(t){const d=document.createElement('div');d.className='toast frame';d.textContent=t;$('#app').appendChild(d);setTimeout(()=>d.style.opacity=0,1600);setTimeout(()=>d.remove(),2100)}
-function typeText(el,t){return new Promise(res=>{clearInterval(el._t);if(SPEED<.1){el.textContent=t;res();return}let i=0;el.textContent='';el._done=()=>{clearInterval(el._t);el._t=null;el.textContent=t;el._done=null;res()};
+function typeText(el,t){return new Promise(res=>{clearInterval(el._t);if(SPEED<.1){el.textContent=t;res();return}let i=0;el.textContent='';el._done=()=>{clearInterval(el._t);el._t=null;el.textContent=t;el._done=null;el._end=Date.now();res()};
  el._t=setInterval(()=>{i+=1;el.textContent=t.slice(0,i);if(i%3===0&&S&&S.snd&&AU.ctx)pulse(AU.ctx.currentTime,96,.015,.04,.125);if(i>=t.length)el._done&&el._done()},22)})}
 function dialog(lines,who='',por=null){return new Promise(res=>{const o=$('#dlg'),tx=$('#dtxt');let i=0;
  const draw=()=>{const L=lines[i];const w=typeof L==='object'?L.w:who,p=typeof L==='object'?L.p:por,t=typeof L==='object'?L.t:L;
   $('#dwho').textContent=w||'';$('#dwho').style.display=w?'':'none';const im=$('#dpor');if(p){im.src=p;im.style.display=''}else im.style.display='none';typeText(tx,t)};
- o.classList.add('on');draw();o.onclick=()=>{if(tx._done){tx._done();return}sfx('sel');i++;if(i>=lines.length){o.classList.remove('on');o.onclick=null;res()}else draw()}})}
+ o.classList.add('on');draw();o.onclick=()=>{if(tx._done||Date.now()-(tx._end||0)<350)return;sfx('sel');i++;if(i>=lines.length){o.classList.remove('on');o.onclick=null;res()}else draw()}})}
 function choice(q,opts,lock=true){return new Promise(res=>{sheet(`<h3>${q}</h3><div style="display:grid;gap:8px">${opts.map(([k,t,img,sub],i)=>`<button class="btn" data-c="${i}" style="justify-content:flex-start;gap:10px">${img?`<img src="${img}" style="width:48px;height:48px" alt="">`:''}<span style="text-align:left">${t}${sub?`<br><small style="font-weight:600">${sub}</small>`:''}</span></button>`).join('')}</div>`,
  el=>el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{sfx('sel');closeSheet.cb=null;closeSheet();res(opts[+b.dataset.c][0])}),lock)})}
 function restart(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
@@ -643,7 +865,7 @@ const OPAH=()=>'art/por_opah.png';
 
 /* ================= TITLE ================= */
 function title(){show('title');$('#titlebg').src='art/title.jpg';$('#titlebg').classList.remove('px');
- const sv=loadSave();$('#bCont').style.display=sv?'':'none';$('#badge').textContent=sv?[sv.prog.elder&&'Lencana Chini',sv.prog.odu&&'Lencana Kinabalu',sv.prog.ceo&&'Gergasi defeated'].filter(Boolean).join(' · '):''}
+ const sv=loadSave();$('#bCont').style.display=sv?'':'none';$('#badge').textContent=sv?[sv.prog.elder&&'Lencana Chini',sv.prog.odu&&'Lencana Kinabalu',sv.prog.ceo&&'Gergasi defeated',sv.prog.leman&&'Lencana Mekong',sv.prog.yosef&&'Lencana Komodo',sv.prog.broker&&'Broker defeated'].filter(Boolean).join(' · '):''}
 $('#bNew').onclick=async()=>{auInit();const b=$('#bNew'),sv=loadSave();if(sv&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Tap again to overwrite';setTimeout(()=>{delete b.dataset.ok;b.textContent='New Game'},3000);return}
  delete b.dataset.ok;b.textContent='New Game';S=newState();S.pc=await choice('Who are you?',[['boy','The grandson','art/por_boy.png'],['girl','The granddaughter','art/por_girl.png']]);save();await intro();toMap()};
 $('#bCont').onclick=()=>{auInit();S=loadSave()||newState();SPEED=1/S.spd;toMap()};
@@ -657,10 +879,10 @@ async function intro(){playTrack('map');const op=OPAH();
   {w:'',p:sprite('belang',0),t:'Anak Belang joined your team!'}])}
 
 /* ================= MAP ================= */
-function unlocked(k){const P=S.prog;return({bakau:P.endau>=3,kem:P.bakau>=3,chini:P.kem>=2,kabus:P.sungai>=3,puncak:P.poacher,menara:P.odu,trial:P.ceo})[k]??true}
+function unlocked(k){const P=S.prog;return({bakau:P.endau>=3,kem:P.bakau>=3,chini:P.kem>=2,kabus:P.sungai>=3,puncak:P.poacher,menara:P.odu,trial:P.ceo,lubuk:P.paya>=3,annam:P.linh,gudang:P.annam>=3,pantai:P.rimbasul>=3,savana:P.pantai>=3,kapal:P.yosef})[k]??true}
 const LOCK={bakau:'Win 3 battles in the Endau Rainforest to find the path.',kem:'Win 3 battles on the Mangrove Coast first.',chini:'The road to the lake runs through the Gergasi Camp.',
- kabus:'Win 3 battles on the Kinabatangan River first.',puncak:'A poacher is blocking the trail through the Cloud Forest.',menara:'Earn the elder\'s blessing on the summit first.',trial:'Defeat Gergasi first.'};
-function toMap(){show('map');playTrack('map');if(ZONES[S.sel].reg!==S.region)S.sel=S.region===1?'kampung':'rumah';$('#mapcv').src=MAPS[S.region].img;renderTop();renderNodes();renderPanel();save()}
+ kabus:'Win 3 battles on the Kinabatangan River first.',puncak:'A poacher is blocking the trail through the Cloud Forest.',menara:'Earn the elder\'s blessing on the summit first.',trial:'Defeat Gergasi first.',lubuk:'Win 3 battles in the Flooded Forest first.',annam:'Someone at the rapids is guarding this trail.',gudang:'Win 3 battles in the Annamite Hills first.',pantai:'Win 3 battles in the Sulawesi Rainforest first.',savana:'Win 3 battles on Volcano Beach first.',kapal:'The Komodo ranger knows how to reach the ship.'};
+function toMap(){show('map');playTrack('map');if(ZONES[S.sel].reg!==S.region)S.sel=REG[S.region].hub;$('#mapcv').src=MAPS[S.region].img;renderTop();renderNodes();renderPanel();save()}
 function renderTop(){$('#rm').textContent=S.rm;$('#nUb').textContent=S.items.ubat;$('#nSt').textContent=S.streak;const ph=phase();$('#clk').src=icon(ph==='night'?'moon':'sun');$('#nCl').textContent=ph==='day'?'Day':ph==='dusk'?'Dusk':'Night';
  $('#sndico').src=icon(S.snd?'sndon':'sndoff');$('#mapnight').style.opacity=ph==='night'?.55:ph==='dusk'?.25:0}
 const MAPW=720,MAPH=1290;
@@ -679,10 +901,15 @@ function renderPanel(){const k=S.sel,z=ZONES[k],p=$('#panel'),P=S.prog;p.innerHT
  if(z.hub){btn.push(['heal','Rest',heal]);btn.push(['shop','Trading Post',shop]);btn.push(['book','Bounties'+(S.bounties.some(b=>b.have>=b.need)?' !':''),bountySheet]);
   const nc=Object.values(S.chests).reduce((a,b)=>a+b,0);if(nc)btn.unshift(['bag',`Open chests (${nc})`,chestSheet]);
   if(contraband())btn.push(['stump',`Hand in (${contraband()})`,handIn]);
-  if(k==='kampung'&&P.elder)btn.push(['wave','Sail to Sabah',()=>travel(2)]);if(k==='rumah')btn.push(['wave','Sail home',()=>travel(1)]);
+  if([1,2,3,4].some(r=>r!==S.region&&regOpen(r)))btn.push(['wave','Travel',travelSheet]);if(k==='bugis'&&P.broker&&!S.visited)btn.push(['lotus','Visit Harapan',harapan]);if(S.explores-S.qday>=5)btn.push(['book','Daily question',async()=>{S.qday=S.explores;await trivia(HUBNPC());toMap()}]);
   para(p,`Badges: ${badges()} · Level cap: ${lvCap()} · Resting resets your streak and the clock.`)}
  if(z.pool){btn.push(['tree','Explore',()=>explore(k)]);para(p,`Streak ${S.streak}: +${Math.min(50,S.streak*10)}% materials and rare beasts. It is ${phase()}.`)}
- if(['endau','bakau','sungai'].includes(k))para(p,`Wins here: ${Math.min(P[k],3)} / 3`);
+ const WT={endau:3,bakau:3,sungai:3,paya:3,lubuk:2,annam:3,rimbasul:3,pantai:3};if(WT[k])para(p,`Wins here: ${Math.min(P[k],WT[k])} / ${WT[k]}`);
+ const eb=P.broker;
+ if(k==='lubuk'){if(!P.linh){if(P.lubuk>=2)btn.push(['stump','Meet the ranger',()=>trainer('linh')]);else para(p,'Someone is watching you from the rocks...')}else btn.push(['stump','Spar with Ranger Linh',()=>trainer('linh')]);if(eb)btn.push(['stump','Elite: Ranger Linh',()=>trainer('linh',1)])}
+ if(k==='gudang'){if(!P.leman)btn.push(['stump','Raid the warehouse',()=>trainer('leman')]);else para(p,'The crates stand open and empty.')}
+ if(k==='savana'){btn.push(['tree',P.yosef?'Spar with Ranger Yosef':'Meet the ranger',()=>trainer('yosef')]);if(eb)btn.push(['tree','Elite: Ranger Yosef',()=>trainer('yosef',1)])}
+ if(k==='kapal'){if(!P.leman2)btn.push(['wave','Board the ship',()=>trainer('leman2')]);else btn.push(['wave',P.broker?'Rematch the Broker':'Go below deck',()=>trainer('broker')]);if(eb)btn.push(['wave','Elite: The Broker',()=>trainer('broker',1)])}
  if(k==='kem'){if(P.kem<2)btn.push(['stump',P.kem?'Confront the manager':'Enter the camp',()=>trainer(P.kem?'kem2':'kem1')]);else{para(p,'The cages stand open. The bulldozers are silent, for now.');if(el)btn.push(['stump','Elite: Hamdan',()=>trainer('kem2',1)])}}
  if(k==='chini')btn.push(['lotus',P.elder?'Spar with Tok Embun':'Challenge Tok Embun',()=>trainer('elder')]);
  if(k==='kabus'){if(!P.poacher)btn.push(['stump','Confront the poacher',()=>trainer('poacher')]);else if(el)btn.push(['stump','Elite: Jalak',()=>trainer('poacher',1)])}
@@ -691,12 +918,37 @@ function renderPanel(){const k=S.sel,z=ZONES[k],p=$('#panel'),P=S.prog;p.innerHT
  if(el&&k==='chini')btn.push(['lotus','Elite: Tok Embun',()=>trainer('elder',1)]);if(el&&k==='puncak')btn.push(['peak','Elite: Odu Lumai',()=>trainer('odu',1)]);if(el&&k==='menara')btn.push(['tower','Elite: CEO',()=>trainer('ceo',1)]);
  if(k==='trial'){para(p,`Best floor: ${S.trial.best} / 10. Clear all ten for a rare reward.`);btn.push(['tree','Enter the trial',()=>trialStart()])}
  const row=document.createElement('div');row.className='row';btn.forEach(([ic,t,f],i)=>{const b=document.createElement('button');b.className='btn'+(t==='Explore'||(!z.hub&&i===0)?' go':'');b.innerHTML=ico(ic);b.append(t);b.onclick=()=>{auInit();sfx('sel');f()};row.appendChild(b)});p.appendChild(row)}
-async function travel(r){wipe();if(r===2&&!S.seenSabah){S.seenSabah=1;await dialog(['You board a cargo boat bound for Sandakan, your beasts curled up beside you.',{w:'Ranger Aina',p:'art/por_ranger.png',t:'You must be the Penjaga from the Peninsula! Tok Embun radioed ahead.'},{w:'Ranger Aina',p:'art/por_ranger.png',t:'Gergasi has started buying land along the Kinabatangan. Animals are disappearing from the riverbanks.'},{w:'Ranger Aina',p:'art/por_ranger.png',t:'Start on the river. The beasts here are stronger, so train hard.'}])}
- S.region=r;S.sel=r===1?'kampung':'rumah';toMap()}
+async function travelSheet(){const o=[1,2,3,4].filter(r=>r!==S.region&&regOpen(r)).map(r=>[r,REG[r].n,'',r===1?'Home':r===2?'The rivers and mountains of Sabah':r===3?'Vietnam, Laos and Cambodia':'Beyond the Wallace Line, Indonesia']);o.push(['x','Stay here','']);const c=await choice('Where do you want to sail?',o,false);if(c!=='x')travel(c)}
+async function lemanFree(){await dialog(['Pak Leman leaps into a speedboat and vanishes down the river.','You open the crates one by one. A pangolin, a slow loris, a helmeted hornbill, an arowana and a river terrapin blink in the lamplight.','Most of them run, swim or fly for home. One of them stays, and looks up at you.']);
+ const c=await choice('Which beast stays with you?',['tenggiling','kongkang','gading','kelisa','tuntong'].map(sp=>[sp,SP[sp].nm[0],sprite(sp,0),RAR[SP[sp].rar].n]));const m=mkMon(c,38,1);S.bonded[c]=1;S.seen[c]=1;if(S.team.length<6)S.team.push(m);else S.box.push(m);sfx('bond');
+ await dialog([{w:'',p:sprite(c,1),t:`${nm(m)} joined you!`},{w:'Yeay Sophea',p:YEAY,t:'You freed them all. The river will sleep easier tonight.'},{w:'Ranger Linh',p:LINH,t:'Customs will raid the network\'s other warehouses. But Leman got away.'},{w:'Yeay Sophea',p:YEAY,t:'Take my krama scarf, and the song we sing to call the boats home.'},{w:'',p:'art/item_badge.png',t:'You received the Lencana Mekong and the Kain Krama, and learned the tune Lagu Sungai!'},'Your beasts can now grow to level 50, and you gained a fourth kit slot.',{w:'Ranger Linh',p:LINH,t:'Leman said the Broker is waiting for a cargo from Java. His boats always sail east, to Sulawesi.'},'Tap the Stilt Village and choose "Travel" to sail on.']);
+ S.tunes=Math.max(S.tunes,4);S.gear.push({id:'kainKrama',lv:1,uid:UID++})}
+async function finale(){const H='art/anakbadak0.png';await dialog(['Ranger Yosef\'s patrol boats surround the ship. The Broker is led away in handcuffs.','Below deck, in a crate with air holes, something small and grey is breathing.',{w:'',p:H,t:'A Javan rhino calf blinks at the light, then presses its nose against your hand.'},{w:'Ranger Yosef',p:YOSEF,t:'There are only about fifty of them left in the world. And this one is going home.'},{w:'Daeng Mappa',p:DAENG,t:'My fastest pinisi will carry the calf back to Ujung Kulon tonight.'},{w:'Ranger Aina',p:'art/por_ranger.png',t:'Pak Leman has confessed. Customs in four countries are raiding the network\'s warehouses.'},{w:'Opah',p:OPAH(),t:'Your grandfather saved forests one at a time. You have given a whole species a little more time.'},{w:'',p:'art/badak0.png',t:'Long ago, a pale rhinoceros faded into the mist on Kinabalu. This time, the rhino stays.'},{w:'',p:H,t:'The rangers name the calf Harapan. It means "hope".'}]);
+ const s=mkMon('saola',55,2,[1.06,1.06,1.06,1.06,1.06]);s.t2='Angin';s.known=learnable(s);s.set=defaultSet(s);s.hp=st(s).hp;S.bonded.saola=1;S.seen.saola=1;if(S.team.length<6)S.team.push(s);else S.box.push(s);sfx('bond');
+ await dialog([{w:'',p:sprite('saola',2),t:'One last cage holds the Broker\'s saola. When you open it, it does not run. Tanduk Kemala joined you!'},'— Thank you for playing Penjaga —','Visit Harapan from the boat-builders\' village. Elite rematches are open everywhere, and the Rimba Trial grows with your level cap.'])}
+async function harapan(){S.visited=1;const H='art/anakbadak0.png';await dialog([{w:'',p:H,t:'A pinisi carries you west to the rhino sanctuary at Ujung Kulon.'},{w:'',p:H,t:'Harapan trots over to the fence and snorts at your beasts. It has grown since you last saw it.'},{w:'Ranger Yosef',p:YOSEF,t:pick(HFACTS)},'Your beasts watched the calf play. Their bond with you grew stronger.']);S.team.forEach(m=>m.bond=Math.min(100,(m.bond||0)+3));save();toMap()}
+function qPick(){const hard=S.region>=3,pool=QUIZ.map((q,i)=>i).filter(i=>QUIZ[i][1]<=(hard?2:1));let fresh=pool.filter(i=>!S.qz.seen.includes(i));if(!fresh.length){S.qz.seen=S.qz.seen.filter(i=>!pool.includes(i));fresh=pool}
+ if(hard){const h2=fresh.filter(i=>QUIZ[i][1]===2);if(h2.length&&Math.random()<.7)return pick(h2)}return pick(fresh)}
+function quizSheet(qi,who){return new Promise(res=>{const q=QUIZ[qi],o=[3,4,5,6].sort(()=>Math.random()-.5);
+ sheet(`<h3>${ico('book','lg')} Trivia</h3><div class="lore" style="display:flex;gap:10px;align-items:center">${who?`<img src="${who.p}" style="width:56px;height:56px;border:3px solid var(--night);border-radius:4px;background:#fffaea;flex-shrink:0" alt="">`:''}<div><small>${who?who.w:''}${q[0]?' · about the '+SP[q[0]].nm[0]:' · conservation'}</small><br><b>${q[2]}</b></div></div><div style="display:grid;gap:8px">${o.map(i=>`<button class="btn" data-c="${i}" style="justify-content:flex-start;text-align:left">${q[i]}</button>`).join('')}</div><p style="margin:8px 0 0"><small>Trivia streak: ${S.qz.st}. No timer, so take your time.</small></p>`,
+  el=>el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{sfx('sel');closeSheet.cb=null;closeSheet();res(+b.dataset.c===3)}),true)})}
+async function trivia(who){const qi=qPick();S.qz.seen.push(qi);const q=QUIZ[qi],ok=await quizSheet(qi,who);
+ if(ok){S.qz.st++;S.qz.right++;S.qz.best=Math.max(S.qz.best,S.qz.st);let nf=false;if(q[0]){S.facts[q[0]]=S.facts[q[0]]||[];if(!S.facts[q[0]].includes(qi)){S.facts[q[0]].push(qi);nf=true}}
+  const money=15+5*Math.min(10,S.qz.st)+(S.region-1)*10;S.rm+=money;const m=pick(ZLOOT[pick(regionPool())||'endau']||ZLOOT.endau);addMat(m);const ex=[];
+  if(S.qz.st%3===0){const k=rollChest();S.chests[k]++;ex.push(`a ${CHEST[k].n}`)}if(S.qz.st%5===0&&S.team[0]){S.team[0].bond=Math.min(100,(S.team[0].bond||0)+25);ex.push(`a bond heart for ${nm(S.team[0])}`)}
+  sfx('win');await dialog([{...who,t:`Correct! ${q[7]}`},{w:'',p:null,t:`You earned ${money} ${CUR} and ${MATS[m].n}${ex.length?', plus '+ex.join(' and '):''}. Trivia streak: ${S.qz.st}.${nf?' A new fact was added to your journal.':''}`}])}
+ else{const lost=S.qz.st;S.qz.st=0;sfx('faint');await dialog([{...who,t:`Not quite. The answer is: ${q[3]}.`},{...who,t:q[7]},{w:'',p:null,t:lost?`Your trivia streak of ${lost} is over.`:'Better luck next time.'}])}
+ save();renderTop()}
+async function travel(r){wipe();
+ if(r===3&&!S.seen3){S.seen3=1;await dialog(['Following the "MK" crates, you board a cargo boat north, up the wide brown Mekong.',{w:'Yeay Sophea',p:YEAY,t:'You must be the young Penjaga. Ranger Aina wrote to us about you.'},{w:'Yeay Sophea',p:YEAY,t:'Our river is sick. Dolphins drown in the nets, the giant catfish are almost gone, and trucks come to the old warehouse at night.'},{w:'Yeay Sophea',p:YEAY,t:'Start in the flooded forest. The beasts here are older and stronger than the ones you know.'}])}
+ if(r===4&&!S.seen4){S.seen4=1;await dialog(['A wooden pinisi carries you east across the sea, past the Wallace Line.','Here the animals are nothing like those back home: marsupials, dwarf buffalo, and birds that bury their eggs in volcanic sand.',{w:'Daeng Mappa',p:DAENG,t:'So you are the Penjaga chasing the old peddler.'},{w:'Daeng Mappa',p:DAENG,t:'A rusty ship has been anchored offshore for a week. My crews refuse to carry its cargo.'},{w:'Daeng Mappa',p:DAENG,t:'Cockatoos stuffed into bottles, maleo eggs by the sack... Train in the forest first. These beasts are strong.'}])}
+if(r===2&&!S.seenSabah){S.seenSabah=1;await dialog(['You board a cargo boat bound for Sandakan, your beasts curled up beside you.',{w:'Ranger Aina',p:'art/por_ranger.png',t:'You must be the Penjaga from the Peninsula! Tok Embun radioed ahead.'},{w:'Ranger Aina',p:'art/por_ranger.png',t:'Gergasi has started buying land along the Kinabatangan. Animals are disappearing from the riverbanks.'},{w:'Ranger Aina',p:'art/por_ranger.png',t:'Start on the river. The beasts here are stronger, so train hard.'}])}
+ S.region=r;S.sel=REG[r].hub;toMap()}
 async function rhino(){S.prog.rhino=true;save();await dialog([{w:'',p:'art/badak0.png',t:'A pale shape stands in the mist: a small, hairy rhinoceros with two horns.'},{w:'',p:'art/badak0.png',t:'It looks at you, then at your beasts... and fades like breath on glass.'},{w:'Journal',p:'art/badak0.png',t:'Badak Sumbu: Extinct in Malaysia. The Sumatran rhino is gone from this land. The last one, Iman, died in 2019.'},{w:'',p:null,t:'Some beasts can still be saved. This one could not.'}])}
-const HUBNPC=()=>S.region===1?{w:'Opah',p:OPAH()}:{w:'Ranger Aina',p:'art/por_ranger.png'};
-async function heal(){S.team.forEach(m=>m.hp=st(m).hp);S.streak=0;S.clock=0;sfx('heal');save();renderTop();renderPanel();const N=HUBNPC();
- const tips=S.region===2?['Bangkatan are Air beasts. Bring Tanah to the river.','Nocturnal beasts like the slow loris, binturong and colugo come out at night.','Endangered and Critically Endangered beasts awaken a second time at level 35.','Craft gear at the Trading Post. Every piece can be upgraded to +3.']
+const HUBNPC=()=>[null,{w:'Opah',p:OPAH()},{w:'Ranger Aina',p:'art/por_ranger.png'},{w:'Yeay Sophea',p:YEAY},{w:'Daeng Mappa',p:DAENG}][S.region];
+const QWHO=()=>[null,{w:'Ranger Aina',p:'art/por_ranger.png'},{w:'Ranger Aina',p:'art/por_ranger.png'},{w:'Ranger Linh',p:LINH},{w:'Ranger Yosef',p:YOSEF}][S.region];
+async function heal(){S.team.forEach(m=>m.hp=st(m).hp);S.streak=0;S.clock=0;S.visited=0;sfx('heal');save();renderTop();renderPanel();const N=HUBNPC();
+ const tips=S.region===4?T4:S.region===3?T3:S.region===2?['Bangkatan are Air beasts. Bring Tanah to the river.','Nocturnal beasts like the slow loris, binturong and colugo come out at night.','Endangered and Critically Endangered beasts awaken a second time at level 35.','Craft gear at the Trading Post. Every piece can be upgraded to +3.']
   :['Air douses Api. Bring something other than fire to the lake.','The longer your win streak, the more materials you find. Resting resets it.','Burned, soaked, stunned, dazed or cursed: each element brings its own trouble.','Your beasts awaken into their legends at level 15.','Seized snares and crates can be handed in here for a reward.'];
  await dialog([{...N,t:'Rest now. It\'s morning again, and your beasts are healed.'},{...N,t:pick(tips)}])}
 async function handIn(){const j=S.mats.jerat||0,c=S.mats.peti||0,g=j*30+c*80;S.mats.jerat=0;S.mats.peti=0;S.rm+=g;bump('hand',j+c);sfx('win');const N=HUBNPC();
@@ -786,15 +1038,22 @@ function bump(t,n=1,arg){(S.bounties||[]).forEach(b=>{if(b.t!==t||b.have>=b.need
 function bountySheet(){fillBounties();const N=HUBNPC();let h=`<h3>${ico('book','lg')} Bounties from ${N.w} ${closeBtn}</h3>`+S.bounties.map(b=>`<div class="card"><div class="c"><b>${b.n}</b><div class="bar xp" style="margin:4px 0"><i style="width:${b.have/b.need*100}%"></i></div><small>${b.have} / ${b.need} · Reward: ${b.rw} ${CUR} and ${MATS[b.mat].n}</small></div><div class="btns">${b.have>=b.need?`<button class="btn sm go" data-cl="${b.id}">Claim</button>`:`<button class="btn sm" data-sk="${b.id}">Skip</button>`}</div></div>`).join('');
  save();sheet(h,el=>{el.querySelectorAll('[data-cl]').forEach(x=>x.onclick=()=>{const b=S.bounties.find(q=>q.id===+x.dataset.cl);S.rm+=b.rw;addMat(b.mat);S.bounties=S.bounties.filter(q=>q!==b);sfx('win');toast(`+${b.rw} ${CUR} and ${MATS[b.mat].n}`);save();renderTop();bountySheet()});
   el.querySelectorAll('[data-sk]').forEach(x=>x.onclick=()=>{S.bounties=S.bounties.filter(q=>q.id!==+x.dataset.sk);sfx('sel');bountySheet()})})}
-function dexSheet(sel){const own=ORDER.filter(k=>S.bonded[k]).length,seen=ORDER.filter(k=>S.seen[k]).length,all=S.team.concat(S.box);
- let h=`<h3>${ico('book','lg')} Guardian's Journal ${closeBtn}</h3><p style="margin:0 0 6px">Seen ${seen} / ${ORDER.length} · Bonded ${own} / ${ORDER.length}${own===ORDER.length?' · Complete!':''}</p>
- <div class="lore">${tchip('Air')} beats ${tchip('Api')} beats ${tchip('Angin')} beats ${tchip('Tanah')} beats ${tchip('Air')}<br>${tchip('Ghaib')} stands outside the cycle: never weak, never strong.<br><small>Each beast's tag is its real IUCN Red List status. The more threatened it is, the harder it is to find and bond: ${['C','U','R','L'].map(rchip).join(' ')} <span class="chip" style="background:#9aa0a8">Extinct in Malaysia</span></small></div>`;
+function dexSheet(sel){const own=ORDER.filter(k=>S.bonded[k]).length,seen=ORDER.filter(k=>S.seen[k]).length,all=S.team.concat(S.box),nf=Object.values(S.facts).reduce((a,b)=>a+b.length,0);
+ let h=`<h3>${ico('book','lg')} Guardian's Journal ${closeBtn}</h3><p style="margin:0 0 6px">Seen ${seen} / ${ORDER.length} · Bonded ${own} / ${ORDER.length}${own===ORDER.length?' · Complete!':''} · Facts ${nf} · Trivia best streak ${S.qz.best}</p>`;
+ if(!sel)h+=`<div class="lore">${tchip('Air')} beats ${tchip('Api')} beats ${tchip('Angin')} beats ${tchip('Tanah')} beats ${tchip('Air')}<br>${tchip('Ghaib')} stands outside the cycle: never weak, never strong.<br><small>Each beast's tag is its real IUCN Red List status. The more threatened it is, the harder it is to find and bond: ${['C','U','R','L','D'].map(rchip).join(' ')} <span class="chip" style="background:#9aa0a8">Extinct in Malaysia</span></small></div>`;
+ const row=(k,v)=>`<div style="display:flex;gap:6px;margin:3px 0"><b style="min-width:86px;flex-shrink:0">${k}</b><span>${v}</span></div>`;
  if(sel==='lost'&&S.prog.rhino){h+=`<div class="lore"><b>${LOST.n}</b> <span class="chip" style="background:#9aa0a8">Extinct in Malaysia</span><br><br>${LOST.real}<br><br><small>It cannot be bonded. It can only be remembered.</small></div>`}
- else if(sel&&S.seen[sel]){const p=SP[sel],top=STATN.map((k,i)=>[k,p.b[i]]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]).join(' and ');
-  h+=`<div class="lore"><b>${p.nm.join(' → ')}</b><div style="margin:4px 0">${tchip(p.t)} ${rchip(p.rar)}${NOCT.includes(sel)?' <span class="chip" style="background:#8090d0">Nocturnal</span>':''}</div><small>Strongest stats: ${top}${p.el2?' · Second element at Lv 35: '+p.el2.join(' or '):''}</small><br><br>${ico('paw')} ${p.real}<br><br>${ico('spirit')} ${p.myth}</div>`}
+ else if(sel==='harapan'&&S.prog.broker){h+=`<div class="lore" style="text-align:center"><img class="px" src="art/anakbadak0.png" style="width:120px;height:120px" alt=""><br><b>Badak Jawa: Harapan</b> <span class="chip" style="background:${RAR.L.c}">Critically Endangered</span></div><div class="lore">${row('Population','About 50 (estimate, end of 2024)')}${row('Where','Only Ujung Kulon National Park, Java')}${row('Threats','Poaching, disease and natural disasters')}${row('Diet','Leaves, shoots and fallen fruit')}<br>The Javan rhino you rescued. It cannot be bonded: it belongs to the forest. Visit it from the boat-builders' village.</div>`}
+ else if(sel&&S.seen[sel]){const p=SP[sel],I=INFO[sel]||['Unknown','Unknown','','','',''],c=COND[p.rar],F=(S.facts[sel]||[]),tot=QUIZ.filter(q=>q[0]===sel).length,mine=all.filter(m=>m.sp===sel).sort((a,b)=>b.lvl-a.lvl)[0];
+  h+=`<div class="lore" style="display:flex;gap:10px;align-items:center"><img class="px" src="${sprite(sel,mine?stg(mine):0)}" style="width:84px;height:84px;flex-shrink:0" alt=""><div><b>${p.nm.join(' → ')}</b><div style="margin:4px 0;display:flex;gap:4px;flex-wrap:wrap">${tchip(p.t)} ${rchip(p.rar)}${NOCT.includes(sel)?' <span class="chip" style="background:#8090d0">Nocturnal</span>':''}</div><small>${S.bonded[sel]?'Bonded':'Not bonded yet'}${p.el2?' · Second element at Lv 35: '+p.el2.join(' or '):''}</small></div></div>`;
+  h+=`<div class="lore"><b>Base stats</b>${STATN.map((k,i)=>`<div class="srow"><span class="lbl" style="width:34px">${k}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,p.b[i])}%;background:${TYPES[p.t]}"></i></div><span style="width:30px;text-align:right">${p.b[i]}</span></div>`).join('')}${mine?`<small>Your strongest: ${nm(mine)}, Lv ${mine.lvl}, Potential ${ovr(mine)}</small>`:''}</div>`;
+  h+=`<div class="lore"><b>Wild condition</b><div class="bar" style="margin:4px 0;height:10px"><i style="width:${c}%;background:${RAR[p.rar].c}"></i></div><small>${p.iucn} · Trend: ${I[1]}</small>${row('Population',I[0])}${row('Where',I[2])}${row('Threats',I[3])}${row('Diet',I[4])}${row('Name',I[5])}</div>`;
+  h+=`<div class="lore">${ico('paw')} ${p.real}<br><br>${ico('spirit')} ${p.myth}</div>`;
+  h+=`<div class="lore"><b>Did you know? (${F.length} / ${tot})</b>${F.length?F.map(i=>`<div style="margin:4px 0">• ${QUIZ[i][7]}</div>`).join(''):'<br><small>Answer trivia about this beast to unlock facts.</small>'}</div>`}
  h+='<div class="dex" style="margin-top:8px">';
  ORDER.forEach(k=>{const s=!!S.seen[k],best=Math.max(-1,...all.filter(m=>m.sp===k).map(stg)),stage=Math.max(0,best);h+=`<div class="e" data-k="${k}" style="border-color:${s?RAR[SP[k].rar].c:'var(--night)'}"><img class="px ${s?'':'unk'}" src="${sprite(k,stage)}" alt=""><div>${s?SP[k].nm[stage]:'???'}</div></div>`});
  h+=`<div class="e" data-k="lost" style="background:#e4e4e8"><img class="px ${S.prog.rhino?'':'unk'}" src="art/badak0.png" alt=""><div>${S.prog.rhino?LOST.n:'???'}</div></div>`;
+ h+=`<div class="e" data-k="harapan" style="border-color:${RAR.L.c}"><img class="px ${S.prog.broker?'':'unk'}" src="art/anakbadak0.png" alt=""><div>${S.prog.broker?'Harapan':'???'}</div></div>`;
  sheet(h+'</div>',el=>el.querySelectorAll('[data-k]').forEach(d=>d.onclick=()=>{sfx('sel');dexSheet(d.dataset.k);$('#shin').scrollTop=0}))}
 $('#bDex').onclick=()=>{auInit();sfx('sel');dexSheet()};
 
@@ -862,40 +1121,42 @@ const pMon=()=>S.team[B.pi],fMon=()=>B.foes[B.fi];
 const firstAlive=()=>S.team.findIndex(m=>m.hp>0);
 function pickWild(z){const night=phase()==='night',sb=1+S.streak*.15;const pool=z.pool.map(([k,w])=>[k,w*(['R','L'].includes(SP[k].rar)?sb:1)*(night&&NOCT.includes(k)?(hasTool('pelita')?5:3):1)]);
  const tot=pool.reduce((a,b)=>a+b[1],0);let r=Math.random()*tot;for(const[k,w]of pool){if((r-=w)<0)return k}return pool[0][0]}
-function wildMon(k,bonus=0){const z=ZONES[k],L=Math.min(40,rnd(z.lv[0],z.lv[1])+bonus+(phase()==='night'&&!hasTool('pelita')?2:0));return mkMon(pickWild(z),L,L>=EVO[0]+6&&Math.random()<.35?1:0,null,true)}
-function explore(k){if(firstAlive()<0){toast('Your beasts are exhausted. Rest at the hub.');return}S.clock++;renderTop();
+function wildMon(k,bonus=0){const z=ZONES[k];let L=rnd(z.lv[0],z.lv[1]);if(S.region>=2){const lv=S.team.map(m=>m.lvl).sort((x,y)=>y-x).slice(0,3),top=Math.round(lv.reduce((x,y)=>x+y,0)/lv.length);L=Math.max(L,Math.min(z.lv[1],top-2))}L=Math.min(60,L+bonus+(phase()==='night'&&!hasTool('pelita')?2:0));
+ const sp=pickWild(z);let g=0;if(L>=EVO[0]+6&&Math.random()<.45)g=1;if(g&&L>=41&&canStage2(sp)&&Math.random()<.35)g=2;return mkMon(sp,L,g,null,true)}
+function explore(k){if(firstAlive()<0){toast('Your beasts are exhausted. Rest at the hub.');return}S.clock++;S.explores=(S.explores||0)+1;renderTop();
  if(Math.random()<.4)return exploreEvent(k);startBattle({kind:'wild',zone:k,foes:[wildMon(k)]})}
 async function exploreEvent(k){const z=ZONES[k],R=Math.random()*100,amb=S.prog.kem>=1||S.region===2;
- if(R<12){const k=rollChest();await dialog([{w:'',p:`art/chest_${k}.png`,t:`Half-buried under the roots, you find a ${CHEST[k].n} (${CHEST[k].r})! You carry it with you.`}]);S.chests[k]++;sfx('tick');save();return toMap()}
- if(R<30){const n=rnd(1,2),got=[];for(let i=0;i<n;i++){const m=pick(ZLOOT[k]);addMat(m);got.push(MATS[m].n)}sfx('tick');await dialog([{w:'',p:'art/it_'+(ZLOOT[k][0])+'.png',t:`You search the undergrowth and find: ${got.join(', ')}.`}]);save();return toMap()}
- if(R<50){const sp=pickWild(z),m=mkMon(sp,rnd(z.lv[0],z.lv[1]),0,null,true);S.seen[sp]=1;
+ if(R<10){const k=rollChest();await dialog([{w:'',p:`art/chest_${k}.png`,t:`Half-buried under the roots, you find a ${CHEST[k].n} (${CHEST[k].r})! You carry it with you.`}]);S.chests[k]++;sfx('tick');save();return toMap()}
+ if(R<24){const n=rnd(1,2),got=[];for(let i=0;i<n;i++){const m=pick(ZLOOT[k]);addMat(m);got.push(MATS[m].n)}sfx('tick');await dialog([{w:'',p:'art/it_'+(ZLOOT[k][0])+'.png',t:`You search the undergrowth and find: ${got.join(', ')}.`}]);save();return toMap()}
+ if(R<40){const sp=pickWild(z),m=mkMon(sp,rnd(z.lv[0],z.lv[1]),0,null,true);S.seen[sp]=1;
   await dialog([{w:'',p:sprite(sp,0),t:`A wild ${SP[sp].nm[0]} is caught in a wire snare, struggling and frightened.`}]);
   const c=await choice('What do you do?',[['free','Free it carefully','art/it_jerat.png','Cut the wire and seize the snare'],['leave','Leave it','',"It isn't safe to approach"]]);
   if(c==='free'){addMat('jerat');if(Math.random()<RAR[SP[sp].rar].ease*.6+.25){S.bonded[sp]=1;m.hp=Math.round(st(m).hp*.5);bump('bond',1,ovr(m)<='B'?sp:'');if(S.team.length<6)S.team.push(m);else S.box.push(m);sfx('bond');
     await dialog([{w:'',p:sprite(sp,0),t:`You free the ${SP[sp].nm[0]}. It limps a few steps, then turns back and stays beside you.`},{w:'',p:sprite(sp,0),t:`${SP[sp].nm[0]} joined you! (You seized a wire snare.)`}]);await statSheet(m,'New bond!')}
    else{addMat(pick(ZLOOT[k]));await dialog([{w:'',p:sprite(sp,0),t:`You free the ${SP[sp].nm[0]}. It bolts into the forest, but leaves something behind. (You seized a wire snare.)`}])}}
   save();return toMap()}
- if(R<65){const t=['pelita','kasut'].find(x=>!S.tools[x]);const offer=t?['tool',TOOLS[t].n,TOOLS[t].price,'art/kit_'+t+'.png']:pick([['mats','2 rare materials (Gaharu and Kristal)',90,'art/it_gaharu.png'],['ubat','3 Ubat Akar',35,'art/item_ubat.png']]);
-  await dialog([{w:'Pak Leman, peddler',p:'art/por_peddler.png',t:'Eh, a Penjaga! You look like you need supplies.'},{w:'Pak Leman, peddler',p:'art/por_peddler.png',t:`For you, ${offer[1]}: only ${offer[2]} ${CUR}.`}]);
+ if(R<52&&!S.prog.leman){const t=['pelita','kasut'].find(x=>!S.tools[x]);const offer=t?['tool',TOOLS[t].n,TOOLS[t].price,'art/kit_'+t+'.png']:pick([['mats','2 rare materials (Gaharu and Kristal)',90,'art/it_gaharu.png'],['ubat','3 Ubat Akar',35,'art/item_ubat.png']]);
+  await dialog([{w:'Pak Leman, peddler',p:'art/por_peddler.png',t:S.region>=3?'Eh, Penjaga! What a coincidence, meeting you so far from home.':'Eh, a Penjaga! You look like you need supplies.'},{w:'Pak Leman, peddler',p:'art/por_peddler.png',t:`For you, ${offer[1]}: only ${offer[2]} ${CUR}.`}]);
   const c=await choice(`Buy ${offer[1]} for ${offer[2]} ${CUR}? (You have ${S.rm}.)`,[['y','Buy it',offer[3]],['n','No thanks','']]);
   if(c==='y'){if(S.rm<offer[2])await dialog([{w:'Pak Leman, peddler',p:'art/por_peddler.png',t:'Not enough? Next time, next time.'}]);else{S.rm-=offer[2];if(offer[0]==='tool')S.tools[t]=1;else if(offer[0]==='mats'){addMat('gaharu');addMat('kristal')}else S.items.ubat+=3;sfx('bond');toast('Bought '+offer[1])}}
   save();return toMap()}
- if(R<78&&amb){const lv=z.lv[1]+2,foes=[wildMon(k,2),wildMon(k,2)].map(m=>{m.lvl=lv;m.hp=st(m).hp;return m});const nm2=S.region===2?'Gergasi Enforcer':'Poacher Gang';
-  await dialog([{w:nm2,p:S.region===2?'art/por_enforcer.png':'art/por_poacher.png',t:'Well, well. The Penjaga everyone talks about.'},{w:nm2,p:S.region===2?'art/por_enforcer.png':'art/por_poacher.png',t:'Hand over those beasts. They\'re worth good money.'}]);
+ if(R<66){await trivia(QWHO());return toMap()}
+ if(R<78&&amb){const lv=z.lv[1]+2,foes=[wildMon(k,2),wildMon(k,2)].map(m=>{m.lvl=lv;m.hp=st(m).hp;return m});const nm2=['','Poacher Gang','Gergasi Enforcer','Smuggler Crew','Ship\'s Crew'][S.region];
+  await dialog([{w:nm2,p:AMBP(),t:'Well, well. The Penjaga everyone talks about.'},{w:nm2,p:AMBP(),t:'Hand over those beasts. They\'re worth good money.'}]);
   return startBattle({kind:'trainer',id:'ambush',zone:k,foes,name:nm2})}
- if(R<92){const c=await choice('The trail forks in two.',[['safe','Take the safe path','','Quiet and well-trodden'],['risk','Take the risky path','','Stronger beasts, double materials']]);
+ if(R<90){const c=await choice('The trail forks in two.',[['safe','Take the safe path','','Quiet and well-trodden'],['risk','Take the risky path','','Stronger beasts, double materials']]);
   if(c==='safe'){const m=pick(ZLOOT[k]);addMat(m);await dialog([`An easy walk. You pick up some ${MATS[m].n} on the way.`]);save();return toMap()}
   return startBattle({kind:'wild',zone:k,foes:[wildMon(k,3)],dbl:1})}
  const sp=pick(z.pool)[0];await dialog([{w:'',p:sprite(sp,0),t:`A mother ${SP[sp].nm[0]} and her baby cross the trail in front of you.`},'You keep perfectly still and let them pass.','Your beasts watched quietly. Their bond with you grew stronger.']);
  S.team.forEach(m=>m.bond=Math.min(100,(m.bond||0)+(m.tr==='Setia'?6:3)));save();return toMap()}
 async function trainer(id,elite){if(firstAlive()<0){toast('Your beasts are exhausted. Rest at the hub.');return}const T=TRAINERS[id];
  await dialog((elite?['I have trained hard since we last met.','This time, I hold nothing back.']:T.pre).map(t=>({w:T.n,p:T.por,t})));
- const foes=T.foes.map(([s2,l,g],i)=>elite?mkMon(s2,38+i,canStage2(s2)?2:1,[1.08,1.08,1.08,1.08,1.08]):mkMon(s2,l,g||0,[1.05,1.05,1.05,1.05,1.05]));
+ const smart=BOSS.includes(id)||!!elite,eb=Math.max(38,lvCap()-2),foes=T.foes.map(([s2,l,g],i)=>elite?mkMon(s2,Math.min(60,eb+i),canStage2(s2)?2:1,[1.08,1.08,1.08,1.08,1.08]):mkMon(s2,l,g||0,smart?[1.07,1.07,1.07,1.07,1.07]:[1.05,1.05,1.05,1.05,1.05]));
  if(elite)foes.forEach(m=>{if(SP[m.sp].el2){m.t2=SP[m.sp].el2[0];m.known=learnable(m);m.set=defaultSet(m)}});
- startBattle({kind:'trainer',id,zone:T.zone,foes,name:(elite?'Elite ':'')+T.n,elite:!!elite})}
+ if(smart)foes.forEach(m=>{m.bx=1.06;m.hp=st(m).hp});startBattle({kind:'trainer',id,zone:T.zone,foes,name:(elite?'Elite ':'')+T.n,elite:!!elite,smart})}
 async function trialStart(fl=1){if(fl===1&&firstAlive()<0){toast('Your beasts are exhausted. Rest at the hub.');return}
  if(fl===1)await dialog(['You step into the hollow of the ancient tualang. Green lights drift around you.','Ten guardians wait above. You cannot rest between floors.']);
- const pool=ORDER.filter(k=>k!=='belang'),lv=29+fl,foes=[0,1].map(()=>{const sp=pick(pool),g=fl>=8&&canStage2(sp)?2:1;return mkMon(sp,lv,g,[1.04,1.04,1.04,1.04,1.04])});
+ const pool=ORDER.filter(k=>k!=='belang'),lv=Math.min(60,Math.max(29,lvCap()-12)+fl),foes=[0,1].map(()=>{const sp=pick(pool),g=fl>=8&&canStage2(sp)?2:1;return mkMon(sp,lv,g,[1.04,1.04,1.04,1.04,1.04])});
  startBattle({kind:'trainer',id:'trial',zone:'trial',foes,name:`Trial floor ${fl}`,floor:fl})}
 function placeMons(){const P=BGPOS[B.zone]||[.73,.51,.34,.755],pc=v=>(v*100).toFixed(1)+'%';
  Object.assign($('#fmon').style,{left:`calc(${pc(P[0])} - 75px)`,top:`calc(${pc(P[1])} - 141px)`,right:'auto',bottom:'auto'});Object.assign($('#pmon').style,{left:`calc(${pc(P[2])} - 88px)`,top:`calc(${pc(P[3])} - 165px)`,right:'auto',bottom:'auto'});
@@ -903,7 +1164,7 @@ function placeMons(){const P=BGPOS[B.zone]||[.73,.51,.34,.755],pc=v=>(v*100).toF
 function clearTombs(side){document.querySelectorAll('.tomb'+(side?'.'+side:'')).forEach(t=>t.remove());(side?[side==='f'?'#fmon':'#pmon']:['#fmon','#pmon']).forEach(q=>$(q).classList.remove('dead'))}
 function tombFx(el,side){el.classList.remove('hit','faint');el.classList.add('dead');const t=document.createElement('img');t.className='tomb px '+side;t.src=tombImg();el.appendChild(t);const c=ctr(el,.85);
  for(let i=0;i<10;i++)P({x:c.x+rf(-4,4),y:c.y-6,vy:rf(-.6,-.3),vx:rf(-.15,.15),fr:1,s:1,life:rf(30,50),delay:14+i*3,c:['#ffffff','#d8e8ff','#a0b8e0']})}
-function startBattle(o){B=Object.assign({fi:0,pi:firstAlive(),sem:{p:0,f:0},stg:{p:{atk:0,def:0},f:{atk:0,def:0}},st:{p:null,f:null},tries:0,tunes:3,busy:true,part:new Set(),capMsg:false,saved:{}},o);
+function startBattle(o){B=Object.assign({auto:!!S.auto,fi:0,pi:firstAlive(),sem:{p:0,f:0},stg:{p:{atk:0,def:0},f:{atk:0,def:0}},st:{p:null,f:null},tries:0,tunes:3,busy:true,part:new Set(),capMsg:false,saved:{}},o);
  B.foes.forEach(f=>S.seen[f.sp]=1);B.part.add(pMon().uid);wipe();clearTombs();
  $('#bgimg').src=battleBg(B.zone);$('#arena').classList.add('artbg');$('#azi').src='art/it_seruling.png';$('#azi').classList.add('flute');
  const ph=phase();$('#night').style.opacity=B.zone==='trial'||B.zone==='menara'?0:ph==='night'?.72:ph==='dusk'?.3:0;
@@ -914,7 +1175,7 @@ function startBattle(o){B=Object.assign({fi:0,pi:firstAlive(),sem:{p:0,f:0},stg:
   restart(pe,'appear');sparkleFx(ctr(pe),undefined,12);await say(`Go, ${nm(pMon())}!`);B.busy=false;renderActs()})()}
 function renderCtl(){$('#bSpd').textContent=S.spd+'×';$('#bAuto').classList.toggle('on',!!(B&&B.auto))}
 $('#bSpd').onclick=()=>{S.spd=S.spd===1?2:S.spd===2?4:1;SPEED=1/S.spd;renderCtl();save()};
-$('#bAuto').onclick=()=>{if(!B)return;B.auto=!B.auto;renderCtl();if(B.auto&&!B.busy)renderActs()};
+$('#bAuto').onclick=()=>{if(!B)return;B.auto=!B.auto;S.auto=B.auto;save();renderCtl();if(B.auto&&!B.busy)renderActs()};
 const stChip=side=>{const s=B.st[side];return s?`<span class="stchip" style="background:${TYPES[STATUS[s.k].t]}">${STATUS[s.k].n}</span>`:''};
 function renderBattle(){const f=fMon(),p=pMon(),fs=st(f),ps=st(p);
  $('#fmon .bm').src=sprite(f.sp,stg(f));$('#pmon .bm').src=sprite(p.sp,stg(p));$('#fmon .bm').style.filter=sprF(f);$('#pmon .bm').style.filter=sprF(p);
@@ -945,12 +1206,16 @@ async function say(t,ms=900){const lg=$('#log');lg.classList.remove('wait');awai
  return new Promise(r=>{sayRes=r;clearTimeout(say.t);say.t=setTimeout(()=>{if(sayRes===r){sayRes=null;lg.classList.remove('wait');r()}},ms*SPEED)})}
 $('#log').onclick=()=>{const lg=$('#log');if(lg._done){lg._done();return}if(sayRes){const r=sayRes;sayRes=null;clearTimeout(say.t);lg.classList.remove('wait');r()}};
 const stageMul=s=>s>=0?(2+s)/2:2/(2-s);
-function aiPick(){const f=fMon(),p=pMon(),mv=movesOf(f);if(B.sem.f>=100)return{k:'move',m:'sig'};const r=f.hp/st(f).hp,ft=types(f);
+function aiPick(){const f=fMon(),p=pMon(),mv=movesOf(f);const r=f.hp/st(f).hp,ft=types(f);
+ if(B.smart){const pt=types(p),thr=x=>Math.max(...pt.map(t=>eff(t,x)));if(thr(f)>1&&(B.swaps||0)<2&&Math.random()<.5){const i=B.foes.findIndex((x,j)=>j!==B.fi&&x.hp>0&&thr(x)<1);if(i>=0){B.swaps=(B.swaps||0)+1;return{k:'fswap',i}}}
+  if(!B.fheal&&r<.3&&Math.random()<.75){B.fheal=1;return{k:'fheal'}}}
+ if(B.sem.f>=100)return{k:'move',m:'sig'};
  const sc=mv.map(k=>{const m=MOVES[k];let v;if(m.p)v=m.p*eff(m.t,p)*(ft.includes(m.t)?1.25:1);else if(m.fx.heal)v=r<.35?95:r<.6?30:2;
   else v=(m.fx.foeAtk&&B.stg.p.atk<=-2)||(m.fx.foeDef&&B.stg.p.def<=-2)||(m.fx.selfDef&&B.stg.f.def>=2)||(m.fx.selfAtk&&B.stg.f.atk>=2)?2:28;return[k,v]});
- if(Math.random()<.2)return{k:'move',m:mv[rnd(0,mv.length-1)]};sc.sort((a,b)=>b[1]-a[1]);return{k:'move',m:sc[0][0]}}
+ if(!B.smart&&Math.random()<.2)return{k:'move',m:mv[rnd(0,mv.length-1)]};sc.sort((a,b)=>b[1]-a[1]);return{k:'move',m:sc[0][0]}}
 async function act(a){if(!B||B.busy)return;B.busy=true;$('#acts').innerHTML='';const fa=aiPick(),pm=pMon(),fm=fMon(),q=[];
  if(a.k==='move'){const ps=st(pm).spd,fs=st(fm).spd;(ps>fs||(ps===fs&&Math.random()<.5))?q.push(['p',a,pm],['f',fa,fm]):q.push(['f',fa,fm],['p',a,pm])}else q.push(['p',a,pm],['f',fa,fm]);
+ if(fa.k!=='move'){const i=q.findIndex(x=>x[0]==='f');q.unshift(q.splice(i,1)[0])}
  let swapped=false;
  for(const[side,ac,who]of q){const cur=side==='p'?pMon():fMon();if(cur!==who||who.hp<=0)continue;if(await doAct(side,ac)==='end')return;const o=await faints();if(o==='end')return;if(o==='swapped'){swapped=true;break}}
  if(!B)return;if(!swapped){const o=await endTurn();if(o==='end')return}
@@ -961,6 +1226,8 @@ async function endTurn(){for(const side of ['p','f']){const m=side==='p'?pMon():
   if(s&&s.k!=='stun'){s.n--;if(s.n<=0){B.st[side]=null;renderBattle();await say(`${nm(m)} is no longer ${STATUS[s.k].n.toLowerCase()}.`,400)}}}
  return faints()}
 async function doAct(side,a){
+ if(a.k==='fswap'){await say(`${B.name} calls back ${nm(fMon())}!`);B.fi=a.i;B.stg.f={atk:0,def:0};B.st.f=null;B.sem.f=Math.floor(B.sem.f/2);clearTombs('f');const fe=$('#fmon');fe.className='mon';renderBattle();restart(fe,'appear');sparkleFx(ctr(fe),undefined,12);await say(`${B.name} sends out ${nm(fMon())}!`);return}
+ if(a.k==='fheal'){const m=fMon();if(B.st.f&&B.st.f.k==='curse'){await say(`${B.name} tries an Ubat Akar, but ${nm(m)} is cursed!`);return}const h=Math.min(st(m).hp-m.hp,Math.round(st(m).hp*.4));m.hp+=h;sfx('heal');healFx(ctr($('#fmon')));dmgNum($('#fmon'),'+'+h,'heal');renderBattle();await say(`${B.name} gives ${nm(m)} an Ubat Akar. It recovered!`);return}
  if(a.k==='move'){const s=B.st[side];if(s&&s.k==='stun'){B.st[side]=null;renderBattle();await say(`${nm(side==='p'?pMon():fMon())} is stunned and can't move!`);return}return useMove(side,a.m)}
  if(a.k==='run'){if(hasTool('kasut')||Math.random()<.75||st(pMon()).spd>st(fMon()).spd){if(!hasTool('kasut'))S.streak=0;await say(hasTool('kasut')?'Your rubber boots carry you away. Your streak is safe.':'You slipped away into the undergrowth. Your streak is lost.');await endBattle();return'end'}await say('You couldn\'t get away!');return}
  if(a.k==='ubat'){S.items.ubat--;const m=pMon();if(B.st.p&&B.st.p.k==='curse'){await say(`${nm(m)} is cursed. The medicine has no effect!`);return}const h=Math.min(25,st(m).hp-m.hp);m.hp+=h;sfx('heal');healFx(ctr($('#pmon')));dmgNum($('#pmon'),'+'+h,'heal');renderBattle();await say(`${nm(m)} chewed the Ubat Akar and recovered.`);return}
@@ -982,7 +1249,7 @@ async function useMove(side,key){const A=side==='p'?pMon():fMon(),D=side==='p'?f
   const At=st(A).atk*stageMul(B.stg[side].atk),Df=st(D).def*stageMul(B.stg[os].def);let d=((2*A.lvl/5+2)*mv.p*At/Df)/50+2;
   if(types(A).includes(mv.t))d*=1.25;const e=eff(mv.t,D);d*=e;
   if(side==='p'&&mv.t==='Api')d*=1+[0,.1,.15,.2][gearOn(A,'damarBara')];
-  if(side==='f'&&e>1)d*=1-[0,.15,.22,.3][gearOn(D,'kepingBatu')];
+  if(side==='f'&&e>1)d*=1-[0,.15,.22,.3][gearOn(D,'kepingBatu')];if(side==='f'&&gearOn(D,'kainKrama'))d*=.9;
   if(B.st[os]&&B.st[os].k==='soak')d*=1.2;
   const crit=Math.random()<.04+sp.b[2]*A.iv[2]/2000+(side==='p'?[0,.02,.03,.04][gearOn(A,'saga')]:0)+(A.tr==='Lincah'?.03:0);if(crit)d*=1.5;d*=.85+Math.random()*.15;d=Math.max(1,Math.round(d));
   D.hp=Math.max(0,D.hp-d);sfx(e>1?'super':'hit');restart(del,'hit');dmgNum(del,(crit?'CRIT ':'')+d,crit?'crit':e>1?'sup':'');if(!mv.sig&&(e>1||crit))shake(e>1?2:1.5);
@@ -1001,7 +1268,7 @@ async function applyFx(side,fx,A,D){const os=side==='p'?'f':'p';const ch=(s,k,v)
  if(fx.foeDef&&D.hp>0){const ok=ch(os,'def',fx.foeDef);if(ok){buffFx(ctr(de),false);sfx('faint')}await say(ok?`${nm(D)}'s defence fell!`:`${nm(D)}'s defence won't go any lower.`)}}
 async function faints(){const f=fMon();
  if(f.hp<=0){sfx('faint');dustFx(ctr($('#fmon')));tombFx($('#fmon'),'f');await say(`${B.kind==='wild'?'The wild ':'The foe\'s '}${nm(f)} fainted!`);await giveXp(f);
-  if(B.fi<B.foes.length-1){B.fi++;B.stg.f={atk:0,def:0};B.st.f=null;B.sem.f=0;clearTombs('f');const fe=$('#fmon');fe.className='mon';renderBattle();restart(fe,'appear');sparkleFx(ctr(fe),undefined,12);await say(`${B.name} sends out ${nm(fMon())}!`);B.foes.forEach(x=>S.seen[x.sp]=1);return'swapped'}
+  const nx=B.foes.findIndex(x=>x.hp>0);if(nx>=0){B.fi=nx;B.stg.f={atk:0,def:0};B.st.f=null;B.sem.f=0;clearTombs('f');const fe=$('#fmon');fe.className='mon';renderBattle();restart(fe,'appear');sparkleFx(ctr(fe),undefined,12);await say(`${B.name} sends out ${nm(fMon())}!`);B.foes.forEach(x=>S.seen[x.sp]=1);return'swapped'}
   await win();return'end'}
  const p=pMon();if(p.hp<=0){sfx('faint');dustFx(ctr($('#pmon')));tombFx($('#pmon'),'p');await say(`${nm(p)} fainted!`);
   if(firstAlive()<0){await lose();return'end'}await say('Who will you send out?',300);const i=await switchMenu(true);B.pi=i;B.stg.p={atk:0,def:0};B.st.p=null;B.sem.p=0;B.part.add(pMon().uid);clearTombs('p');
@@ -1027,18 +1294,18 @@ async function bond(){B.tunes--;const f=fMon(),sp=SP[f.sp],az=$('#azi'),fe=$('#f
  await say(test?`${nm(f)} listens, but does not move. It is testing your sincerity. Play again.`:f.hp/st(f).hp>.5?'It shakes off the tune! Weaken it first.':'It almost listened... So close!',1100);if(B.tunes===0)await say('You are out of breath. No more tunes this battle.',700)}
 function rollLoot(z,mult=1){const got=[],base=Math.round((.6+Math.min(.5,S.streak*.1))*100)/100,rolls=(hasTool('beg')?2:1)+(S.team[0]&&S.team[0].tr==='Tamak'?1:0);
  for(let r=0;r<rolls*mult;r++){if(Math.random()<base){const m=pick(ZLOOT[z]||ZLOOT.endau);addMat(m);got.push(MATS[m].n)}if(Math.random()<.05+Math.min(.1,S.streak*.02)){const m=ZRARE[z]||'kristal';addMat(m);got.push(MATS[m].n)}}return got}
-function rollChest(min){const f=1+Math.min(1,S.streak*.2)+(phase()==='night'?.3:0),w={c:CHEST.c.w,u:CHEST.u.w*f,r:CHEST.r.w*f,l:CHEST.l.w*f},ord=['c','u','r','l'];
+function rollChest(min){const f=1+Math.min(.5,S.streak*.1)+(phase()==='night'?.2:0),w={c:CHEST.c.w,u:CHEST.u.w*f,r:CHEST.r.w*f,l:CHEST.l.w*f},ord=['c','u','r','l'];
  let t=Object.values(w).reduce((a,b)=>a+b,0),x=Math.random()*t,k='c';for(const q of ord){if((x-=w[q])<0){k=q;break}}if(min&&ord.indexOf(k)<ord.indexOf(min))k=min;return k}
 async function gainChest(k,inBattle=true){S.chests[k]++;sfx(k==='l'?'bond':'tick');const t=`You found a ${CHEST[k].n} (${CHEST[k].r})! Open it at the hub.`;if(inBattle)await say(t,900);else toast(t)}
 function postHeal(){S.team.forEach(m=>{if(m.hp<=0)m.hp=1;else m.hp=Math.min(st(m).hp,m.hp+Math.round(st(m).hp*.25))})}
 function bondGain(){S.team.forEach(m=>{if(B.part.has(m.uid))m.bond=Math.min(100,(m.bond||0)+(m.tr==='Setia'?4:2))})}
 async function win(bonded){if(!bonded)sfx('win');const P=S.prog;bondGain();
- if(B.kind==='wild'){if(!bonded)await say('You won!',500);await gainChest(rollChest());S.streak++;bump('streak',S.streak);if(phase()==='night')bump('night');bump('zone',1,B.zone);
+ if(B.kind==='wild'){if(!bonded)await say('You won!',500);if(Math.random()<.35)await gainChest(rollChest());S.streak++;bump('streak',S.streak);if(phase()==='night')bump('night');bump('zone',1,B.zone);
   const got=rollLoot(B.zone,B.dbl?2:1);if(got.length)await say(`Found: ${got.join(', ')}.`,800);if(typeof P[B.zone]==='number')P[B.zone]++;
   postHeal();await say('Your beasts catch their breath. (+25% HP, fainted beasts revive with 1 HP)',700);await endBattle();return}
  const T=TRAINERS[B.id]||{n:B.name,foes:B.foes.map(f=>[f.sp,f.lvl]),post:[]},id=B.id,g=id==='trial'?0:(40+Math.max(...B.foes.map(f=>f.lvl))*5)*(B.elite?2:1);S.rm+=g;await say(g?`You defeated ${B.name}! You earned ${g} ${CUR}.`:`You defeated ${B.name}!`);
- const boss=['elder','odu','ceo'].includes(id)||B.elite;await gainChest(id==='trial'?(B.floor>=10?'l':B.floor>=7?'r':'u'):boss?(Math.random()<.5?'l':'r'):id==='ambush'?rollChest('u'):'r');
- if(id==='ambush'||['kem1','kem2','poacher','ceo'].includes(id)){const j=rnd(1,2),c=id==='ambush'?0:1;addMat('jerat',j);if(c)addMat('peti',c);await say(`You seized ${j} wire snare${j>1?'s':''}${c?' and a smuggling crate':''}.`,800)}
+ const boss=['elder','odu','ceo','leman','yosef','broker'].includes(id);await gainChest(id==='trial'?(B.floor>=10?'l':B.floor>=7?'r':'u'):B.elite?'l':boss?'r':id==='ambush'?rollChest('u'):'u');
+ if(id==='ambush'||['kem1','kem2','poacher','ceo','leman','leman2','broker'].includes(id)){const j=rnd(1,2),c=id==='ambush'?0:1;addMat('jerat',j);if(c)addMat('peti',c);await say(`You seized ${j} wire snare${j>1?'s':''}${c?' and a smuggling crate':''}.`,800)}
  if(B.elite){addMat('kristal');addMat('gaharu');P.elite[id]=1;await say('Elite reward: Gaharu and Kristal Sungai.',800)}
  const got=rollLoot(B.zone);if(got.length)await say(`Found: ${got.join(', ')}.`,800);
  postHeal();
@@ -1052,13 +1319,18 @@ async function win(bonded){if(!bonded)sfx('win');const P=S.prog;bondGain();
  if(id==='kem2'&&P.kem<2){P.kem=2;const g2=mkMon('gajah',12);S.bonded.gajah=1;S.seen.gajah=1;
   await dialog(['You pry open the last cage.','A young Gajah Kerdil steps out, trembling, then presses its trunk against your shoulder.',{w:'',p:sprite('gajah',0),t:'Gajah Kerdil joined your team!'},'The road to Tasik Chini is open.']);
   if(S.team.length<6)S.team.push(g2);else S.box.push(g2)}
- if(id==='elder'&&!P.elder){P.elder=true;S.tunes=Math.max(S.tunes,2);S.gear.push({id:'batuEmbun',lv:1,uid:UID++});await dialog([{w:'',p:'art/item_badge.png',t:'You received the Lencana Chini!'},{w:'Tok Embun',p:'art/por_elder.png',t:'Take this too: a stone from the bottom of the lake. And learn the song the lake taught me.'},{w:'',p:'art/it_kristal.png',t:'You received the Batu Embun, and learned the tune Lagu Tasik!'},'Your beasts can now grow to level 30, and you gained a second kit slot.',{w:'Opah',p:OPAH(),t:'Tok Embun says the rivers of Sabah need a Penjaga. Go from the village when you are ready.'},'Tap Kampung Peta and choose "Sail to Sabah".'])}
+ if(id==='elder'&&!P.elder){P.elder=true;S.tunes=Math.max(S.tunes,2);S.gear.push({id:'batuEmbun',lv:1,uid:UID++});await dialog([{w:'',p:'art/item_badge.png',t:'You received the Lencana Chini!'},{w:'Tok Embun',p:'art/por_elder.png',t:'Take this too: a stone from the bottom of the lake. And learn the song the lake taught me.'},{w:'',p:'art/it_kristal.png',t:'You received the Batu Embun, and learned the tune Lagu Tasik!'},'Your beasts can now grow to level 30, and you gained a second kit slot.',{w:'Opah',p:OPAH(),t:'Tok Embun says the rivers of Sabah need a Penjaga. Go from the village when you are ready.'},'Tap Kampung Peta and choose "Travel".'])}
  if(id==='poacher'&&!P.poacher){P.poacher=true;await dialog(['The poacher drops a bag of empty snares and runs.','The trail up to Kinabalu Summit is open.'])}
  if(id==='odu'&&!P.odu){P.odu=true;S.tunes=3;S.gear.push({id:'rantaiManik',lv:1,uid:UID++});await dialog([{w:'',p:'art/item_badge.png',t:'You received the Lencana Kinabalu!'},{w:'Odu Lumai',p:'art/por_odu.png',t:'Wear my old necklace, and remember the song of the mountain.'},{w:'',p:'art/eq_saga.png',t:'You received the Rantai Manik, and learned the tune Lagu Gunung!'},'Your beasts can now grow to level 40, and you gained a third kit slot.','The doors of Gergasi Tower are open.'])}
- if(id==='ceo'&&!P.ceo){P.ceo=true;await dialog([{w:'Ranger Aina',p:'art/por_ranger.png',t:'You did it! The Kinabatangan corridor will be protected.'},{w:'Opah',p:OPAH(),t:'Your grandfather would be proud. You never took more than you needed.'},{w:'',p:'art/badak0.png',t:'Far above, on the mountain, a pale rhinoceros watches the sunrise... and is gone.'},'Some beasts can still be saved. One could not.','— Thank you for playing Penjaga —','New on the map: the Rimba Trial, and elite rematches with every boss.'])}
+ if(id==='ceo'&&!P.ceo){P.ceo=true;await dialog([{w:'Ranger Aina',p:'art/por_ranger.png',t:'You did it! The Kinabatangan corridor will be protected.'},{w:'Opah',p:OPAH(),t:'Your grandfather would be proud. You never took more than you needed.'},{w:'',p:'art/badak0.png',t:'Far above, on the mountain, a pale rhinoceros watches the sunrise... and is gone.'},'Some beasts can still be saved. One could not.',{w:'Ranger Aina',p:'art/por_ranger.png',t:'One more thing. The crates we seized in the tower were stamped with a small fish and the letters "MK".'},{w:'Ranger Aina',p:'art/por_ranger.png',t:'Customs traced them to a warehouse on the Mekong. Someone was buying what Gergasi caught, and shipping it north.'},{w:'Ranger Aina',p:'art/por_ranger.png',t:'And Pak Leman, the peddler... nobody has seen him since you reached the tower.'},'New: choose "Travel" at the longhouse to sail to the Mekong. The Rimba Trial and elite rematches are open too.'])}
+ if(id==='linh'&&!P.linh){P.linh=true;await dialog(['The trail into the Annamite Hills is open.'])}
+ if(id==='leman'&&!P.leman){P.leman=true;await lemanFree()}
+ if(id==='yosef'&&!P.yosef){P.yosef=true;S.tunes=5;S.gear.push({id:'layarPinisi',lv:1,uid:UID++});await dialog([{w:'',p:'art/item_badge.png',t:'You received the Lencana Komodo, and learned the tune Lagu Pulau!'},{w:'Daeng Mappa',p:DAENG,t:'And take this sail from my best pinisi. It will carry your beasts\' spirits faster.'},{w:'',p:'art/it_buluh.png',t:'You received the Layar Pinisi!'},'Your beasts can now grow to level 60, and you gained a fifth kit slot.','The rusty ship is waiting offshore. Tap it on the map when you are ready.'])}
+ if(id==='leman2'&&!P.leman2){P.leman2=true;await dialog(['For the first time, Pak Leman looks old and tired. He sits down on a crate and does not run.','The way below deck is open.'])}
+ if(id==='broker'&&!P.broker){P.broker=true;await finale()}
  save();toMap()}
-async function lose(){await say('All your beasts have fainted...',1000);S.rm=Math.floor(S.rm/2);S.streak=0;S.clock=0;S.team.forEach(m=>m.hp=st(m).hp);S.sel=S.region===1?'kampung':'rumah';await endBattle(true);
- const w=S.region===1?{w:'Opah',p:OPAH(),t:'You carried them all the way home? Reckless, but brave. Rest now.'}:{w:'Ranger Aina',p:'art/por_ranger.png',t:'We found you on the riverbank. Your beasts are safe at the station now.'};
+async function lose(){await say('All your beasts have fainted...',1000);S.rm=Math.floor(S.rm/2);S.streak=0;S.clock=0;S.team.forEach(m=>m.hp=st(m).hp);S.sel=REG[S.region].hub;await endBattle(true);
+ const w={...HUBNPC(),t:['','You carried them all the way home? Reckless, but brave. Rest now.','We found you on the riverbank. Your beasts are safe at the station now.','Fishermen pulled you out of the river. Rest here, child.','My crew found you on the beach. Your beasts are safe in my workshop.'][S.region]};
  await dialog([w,{w:'',p:null,t:`(You lost half your ${CUR} and your streak on the way.)`}]);toMap()}
 async function endBattle(noMap){clearTombs();for(const m of S.team){if(stg(m)===0&&m.lvl>=EVO[0])await evolve(m,1);if(stg(m)===1&&m.lvl>=EVO[1]&&canStage2(m.sp))await evolve(m,2)}B=null;save();if(!noMap)toMap()}
 function chooseEl(m){return new Promise(res=>{const o=SP[m.sp].el2;sheet(`<h3>Choose a second element</h3><p>${nm(m)} can take on one more element. It also learns that element's strongest move. This choice is permanent.</p><div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${o.map(t=>`<button class="btn" data-el="${t}" style="flex-direction:column;border-left:10px solid ${TYPES[t]}">${tchip(t)}<small>${MOVES[ELMOVE[t]].n} · Power 70</small></button>`).join('')}</div>`,el=>el.querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>{sfx('sel');closeSheet.cb=null;closeSheet();res(b.dataset.el)}),true)})}
@@ -1072,7 +1344,7 @@ async function evolve(m,to){const o=$('#evo'),im=$('#evimg'),msg=$('#evmsg');o.c
 document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else AU.ctx.resume()});
 document.addEventListener('pointerdown',()=>{auInit();if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume();if(S&&S.snd&&!AU.track&&show.cur!=='title')playTrack(show.cur==='battle'?'battle':'map')},{passive:true});
 try{if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-window.__dbg={chestSheet,openChest,rollChest,renderBattle:()=>renderBattle(),get SPEED(){return SPEED},autoPick,exploreEvent,trialStart,shop,kitSheet,bountySheet,fillBounties,choice,learnable,defaultSet,rollLoot,ZONES,tombFx,clearTombs,statSheet,chooseEl,evolve,travel,lvCap,badges,migrate,placeMons,ctr,buffFx,healFx,cutIn,fxInit,FX,typeSfx,get S(){return S},set S(v){S=v},get B(){return B},st,nm,SP,MOVES,eff,act,explore,trainer,toMap,newState,mkMon,dexSheet,teamSheet,closeSheet,startBattle,fMon:()=>fMon(),pMon:()=>pMon(),save};
+window.__dbg={trivia,QUIZ,harapan,travelSheet,chestSheet,openChest,rollChest,renderBattle:()=>renderBattle(),get SPEED(){return SPEED},autoPick,exploreEvent,trialStart,shop,kitSheet,bountySheet,fillBounties,choice,learnable,defaultSet,rollLoot,ZONES,tombFx,clearTombs,statSheet,chooseEl,evolve,travel,lvCap,badges,migrate,placeMons,ctr,buffFx,healFx,cutIn,fxInit,FX,typeSfx,get S(){return S},set S(v){S=v},get B(){return B},st,nm,SP,MOVES,eff,act,explore,trainer,toMap,newState,mkMon,dexSheet,teamSheet,closeSheet,startBattle,fMon:()=>fMon(),pMon:()=>pMon(),save};
 title();
 }
 </script>
