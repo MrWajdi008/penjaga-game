@@ -199,6 +199,7 @@ img[src^="art/"]{image-rendering:auto}
 .stars{color:#e0a020;font-size:11px;letter-spacing:-1px;text-shadow:1px 1px 0 #141018}
 .ftabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.ftabs .btn{min-height:30px;padding:2px 8px}.ftabs .btn.on{background:var(--gold)}
 .grow{display:flex;gap:6px;align-items:center;padding:4px;border-bottom:2px solid rgba(20,16,24,.15);cursor:pointer}.grow .gn{flex:1;min-width:0;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grow .gl{font-size:12px}
+img.unk{filter:brightness(0) opacity(.3)!important}
 </style>
 </head>
 <body>
@@ -842,7 +843,8 @@ const tchips=m=>types(m).map(tchip).join(' ');
 const rchip=r=>`<span class="chip" style="background:${RAR[r].c}">${RAR[r].n}</span>`;
 const gchip=g=>`<span class="chip" style="background:${GCOL[g]}">${g}</span>`;
 const sprF=m=>(m.asc?`drop-shadow(2px 0 0 ${RAR[SP[m.sp].rar].c}) drop-shadow(-2px 0 0 ${RAR[SP[m.sp].rar].c}) drop-shadow(0 2px 0 ${RAR[SP[m.sp].rar].c}) drop-shadow(0 -2px 0 ${RAR[SP[m.sp].rar].c}) `:'')+sprF0(m);
-const sprF0=m=>m.cv?(m.sp==='belang'?'grayscale(1) brightness(.6) contrast(1.4)':'hue-rotate(150deg) saturate(1.3)'):m.reg==='B'?'saturate(.8) brightness(.9) sepia(.15)':'';
+const ASCART=[];const sprM=m=>m.asc&&ASCART.includes(m.sp)?'art/'+m.sp+'A.png':sprite(m.sp,stg(m));
+const sprF0=m=>m.cv?'sepia(.55) saturate(1.9) hue-rotate(-12deg) brightness(1.1)':m.reg==='B'?'saturate(.8) brightness(.9) sepia(.15)':'';
 const hearts=m=>'♥'.repeat(Math.floor((m.bond||0)/25))+'♡'.repeat(4-Math.floor((m.bond||0)/25));
 const phase=()=>S.clock<4?'day':S.clock<6?'dusk':'night';
 const hasTool=t=>S.kit.includes(t);
@@ -1015,7 +1017,7 @@ function sheet(html,bind,lock){$('#shin').innerHTML=html;$('#sheet').classList.a
 function closeSheet(){$('#sheet').classList.remove('on');const f=closeSheet.cb;closeSheet.cb=null;if(f)f()}
 const closeBtn='<button class="btn sm x">Close</button>';
 function hpCol(r){return r<.25?'#e04a3a':r<.5?'#f0c040':'#58c050'}
-const sImg=(m,sz=56,cls='s')=>`<img class="${cls} px" src="${sprite(m.sp,stg(m))}" style="width:${sz}px;height:${sz}px;filter:${sprF(m)}" alt="">`;
+const sImg=(m,sz=56,cls='s')=>`<img class="${cls} px" src="${sprM(m)}" style="width:${sz}px;height:${sz}px;filter:${sprF(m)}" alt="">`;
 function monCard(m,i,extra=''){const s=st(m),r=m.hp/s.hp;return `<div class="card ${i===0?'lead':''} ${m.hp<=0?'ko':''}">${sImg(m)}<div class="c"><div class="t"><span>${m.cv?'✦ ':''}${nm(m)} ${stars(m)}</span><span>Lv ${m.lvl}</span></div>
  <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin:2px 0">${tchips(m)} ${gchip(ovr(m))}<span class="hearts">${hearts(m)}</span><small>${m.hp} / ${s.hp} HP</small></div><div class="bar"><i style="width:${r*100}%;background:${hpCol(r)}"></i></div><div class="bar xp" style="height:6px;margin-top:3px"><i style="width:${m.lvl>=lvCap()?100:m.xp/need(m.lvl)*100}%"></i></div></div>${extra}</div>`}
 function gearName(g){return `${GEAR[g.id].n}${g.v?' '+g.v:''}${GEAR[g.id].boss?'':' +'+g.lv}`}
@@ -1142,6 +1144,8 @@ function dexSheet(sel){const own=ORDER.filter(k=>S.bonded[k]).length,seen=ORDER.
  else if(sel==='harapan'&&S.prog.broker){h+=`<div class="lore" style="text-align:center"><img class="px" src="art/anakbadak0.png" style="width:120px;height:120px" alt=""><br><b>Badak Jawa: Harapan</b> <span class="chip" style="background:${RAR.L.c}">Critically Endangered</span></div><div class="lore">${row('Population','About 50 (estimate, end of 2024)')}${row('Where','Only Ujung Kulon National Park, Java')}${row('Threats','Poaching, disease and natural disasters')}${row('Diet','Leaves, shoots and fallen fruit')}<br>The Javan rhino you rescued. It cannot be bonded: it belongs to the forest. Visit it from the boat-builders' village.</div>`}
  else if(sel&&S.seen[sel]){const p=SP[sel],I=INFO[sel]||['Unknown','Unknown','','','',''],c=COND[p.rar],F=(S.facts[sel]||[]),tot=QUIZ.filter(q=>q[0]===sel).length,mine=all.filter(m=>m.sp===sel).sort((a,b)=>b.lvl-a.lvl)[0];
   h+=`<div class="lore" style="display:flex;gap:10px;align-items:center"><img class="px" src="${sprite(sel,mine?stg(mine):0)}" style="width:84px;height:84px;flex-shrink:0" alt=""><div><b>${p.nm.join(' → ')}</b><div style="margin:4px 0;display:flex;gap:4px;flex-wrap:wrap">${tchip(p.t)} ${rchip(p.rar)}${NOCT.includes(sel)?' <span class="chip" style="background:#8090d0">Nocturnal</span>':''}</div><small>${S.bonded[sel]?'Bonded':'Not bonded yet'} · ${S.shards[sel]||0} Serpihan ${p.nm[0]} · Shard costs ${SHC[p.rar].filter(x=>x).join(' / ')}${p.el2?' · Second element at Lv 35: '+p.el2.join(' or '):''}</small></div></div>`;
+  {const own=all.filter(m=>m.sp===sel),top=Math.max(-1,...own.map(stg),S.ss[sel]??-1),asc=own.some(m=>m.asc),n=p.nm.length;
+   h+=`<div class="lore"><b>Forms</b><div style="display:grid;grid-template-columns:repeat(${n+1},1fr);gap:4px;margin-top:4px;text-align:center">${p.nm.map((x,i)=>{const ok=i<=Math.max(0,top);return `<div><img class="px ${ok?'':'unk'}" src="${sprite(sel,i)}" style="width:100%;max-width:80px;aspect-ratio:1" alt=""><br><small>${ok?x:'???'}</small><br><span class="stars">${'★'.repeat(i+1)}</span></div>`}).join('')}<div><img class="px ${asc?'':'unk'}" src="${ASCART.includes(sel)?'art/'+sel+'A.png':sprite(sel,n-1)}" style="width:100%;max-width:80px;aspect-ratio:1;${asc&&!ASCART.includes(sel)?'filter:'+sprF({sp:sel,asc:1}):''}" alt=""><br><small>${asc?'Ascended':'???'}</small><br><span class="stars">${'★'.repeat(n+1)}</span></div></div><small>Shadows are forms you haven't seen yet.</small></div>`}
   h+=`<div class="lore"><b>Base stats</b>${STATN.map((k,i)=>`<div class="srow"><span class="lbl" style="width:34px">${k}</span><div class="bar" style="flex:1"><i style="width:${Math.min(100,p.b[i])}%;background:${TYPES[p.t]}"></i></div><span style="width:30px;text-align:right">${p.b[i]}</span></div>`).join('')}${mine?`<small>Your strongest: ${nm(mine)}, Lv ${mine.lvl}, Potential ${ovr(mine)}</small>`:''}</div>`;
   h+=`<div class="lore"><b>Wild condition</b><div class="bar" style="margin:4px 0;height:10px"><i style="width:${c}%;background:${RAR[p.rar].c}"></i></div><small>${p.iucn} · Trend: ${I[1]}</small>${row('Population',I[0])}${row('Where',I[2])}${row('Threats',I[3])}${row('Diet',I[4])}${row('Name',I[5])}</div>`;
   h+=`<div class="lore">${ico('paw')} ${p.real}<br><br>${ico('spirit')} ${p.myth}</div>`;
@@ -1275,7 +1279,7 @@ $('#bSpd').onclick=()=>{S.spd=S.spd===1?2:S.spd===2?4:1;SPEED=1/S.spd;renderCtl(
 $('#bAuto').onclick=()=>{if(!B)return;B.auto=!B.auto;S.auto=B.auto;save();renderCtl();if(B.auto&&!B.busy)renderActs()};
 const stChip=side=>{const s=B.st[side];return s?`<span class="stchip" style="background:${TYPES[STATUS[s.k].t]}">${STATUS[s.k].n}</span>`:''};
 function renderBattle(){const f=fMon(),p=pMon(),fs=st(f),ps=st(p);
- $('#fmon .bm').src=sprite(f.sp,stg(f));$('#pmon .bm').src=sprite(p.sp,stg(p));$('#fmon .bm').style.filter=sprF(f);$('#pmon .bm').style.filter=sprF(p);
+ S.ss=S.ss||{};S.ss[f.sp]=Math.max(S.ss[f.sp]??-1,stg(f));$('#fmon .bm').src=sprM(f);$('#pmon .bm').src=sprM(p);$('#fmon .bm').style.filter=sprF(f);$('#pmon .bm').style.filter=sprF(p);
  $('#fnm').innerHTML=`${f.cv?'✦ ':''}${nm(f)} ${stars(f)} <small>Lv${f.lvl}</small>${stChip('f')}${B.kind==='wild'&&hasTool('teropong')?' '+gchip(ovr(f)):''}`;$('#ftp').innerHTML=tchips(f);
  $('#pnm').innerHTML=`${p.cv?'✦ ':''}${nm(p)} ${stars(p)} <small>Lv${p.lvl}</small>${stChip('p')}`;$('#ptp').innerHTML=tchips(p);
  setBar('#fhp',f.hp/fs.hp);setBar('#php',p.hp/ps.hp);$('#phn').textContent=`${p.hp} / ${ps.hp}`;
@@ -1411,7 +1415,7 @@ async function win(bonded){if(!bonded)sfx('win');const P=S.prog;bondGain();
  if(id==='guardian'){await endBattle(true);await guardianReward(clean);save();return toMap()}
  if(id==='trial'){const fl=B.floor;S.trial.best=Math.max(S.trial.best,fl);if(fl%5===0)S.wildS+=3;addMat(pick(['damar','batu','madu']),2);if(fl===5){addMat('gaharu');addMat('kristal')}await endBattle(true);
   if(fl===10){const first=!S.trial.cleared;S.trial.cleared=1;if(first){const t=mkMon('belang',30,1,[1.1,1.06,1.1,1.06,1.06]);t.cv=1;t.known=learnable(t);t.set=defaultSet(t);if(S.team.length<6)S.team.push(t);else S.box.push(t);S.bonded.belang=1;
-    await dialog(['The top of the tualang opens to the sky.',{w:'',p:sprite('belang',1),t:'A black tiger steps out of the shadows and bows its head to you. A rare-coloured Datuk Belang joined you!'},'You have cleared the Rimba Trial.'])}else await dialog(['You have cleared the Rimba Trial again.']);save();return toMap()}
+    await dialog(['The top of the tualang opens to the sky.',{w:'',p:sprite('belang',1),t:'A golden tiger steps out of the shadows and bows its head to you. A rare-coloured Datuk Belang joined you!'},'You have cleared the Rimba Trial.'])}else await dialog(['You have cleared the Rimba Trial again.']);save();return toMap()}
   const c=await choice(`Floor ${fl} cleared!`,[['go',`Climb to floor ${fl+1}`,'','Your beasts recover 25% HP'],['out','Leave the trial','','You keep your rewards']]);save();if(c==='go')return trialStart(fl+1);return toMap()}
  await endBattle(true);
  if(T.post.length)await dialog(T.post.map(t=>({w:T.n,p:T.por,t})));
@@ -1435,11 +1439,11 @@ async function lose(){await say('All your beasts have fainted...',1000);S.rm=Mat
 async function endBattle(noMap){clearTombs();B=null;for(const m of S.team){let n;while((n=nextEvo(m))&&m.lvl>=n.minL&&(S.shards[m.sp]||0)>=n.cost){S.shards[m.sp]-=n.cost;if(n.to==='asc')await ascend(m);else await evolve(m,n.to)}}save();if(!noMap)toMap()}
 async function tryEvo(m){const n=nextEvo(m);if(!n)return false;if(m.lvl<n.minL){toast(`Needs Lv ${n.minL} first.`);return false}const have=S.shards[m.sp]||0,gap=Math.max(0,n.cost-have);if(gap>S.wildS){toast(`Needs ${n.cost} shards. You have ${have}${S.wildS?' + '+S.wildS+' Serpihan Rimba':''}.`);return false}
  S.shards[m.sp]=have-(n.cost-gap);S.wildS-=gap;closeSheet();if(n.to==='asc')await ascend(m);else await evolve(m,n.to);save();return true}
-async function ascend(m){const o=$('#evo'),im=$('#evimg'),msg=$('#evmsg');o.classList.add('on');stopMusic();im.src=sprite(m.sp,stg(m));im.className='px';im.style.filter=sprF(m);
+async function ascend(m){const o=$('#evo'),im=$('#evimg'),msg=$('#evmsg');o.classList.add('on');stopMusic();im.src=sprM(m);im.className='px';im.style.filter=sprF(m);
  await typeText(msg,`${nm(m)}'s spirit is overflowing...`);await sleep(1000);sfx('evo');im.classList.add('evoflash');await sleep(1200);const r=m.hp/st(m).hp;m.asc=1;m.hp=Math.round(st(m).hp*r)||1;im.classList.remove('evoflash');im.style.filter=sprF(m);restart(im,'appear');sfx('win');
  await typeText(msg,`${nm(m)} has Ascended! All stats +${Math.round((ASCB[SP[m.sp].rar]-1)*100)}%, and its signature move grows stronger.`);await new Promise(r=>{o.onclick=()=>{o.onclick=null;r()};setTimeout(r,3500*SPEED)});o.classList.remove('on');save()}
 function chooseEl(m){return new Promise(res=>{const o=SP[m.sp].el2;sheet(`<h3>Choose a second element</h3><p>${nm(m)} can take on one more element. It also learns that element's strongest move. This choice is permanent.</p><div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${o.map(t=>`<button class="btn" data-el="${t}" style="flex-direction:column;border-left:10px solid ${TYPES[t]}">${tchip(t)}<small>${MOVES[ELMOVE[t]].n} · Power 70</small></button>`).join('')}</div>`,el=>el.querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>{sfx('sel');closeSheet.cb=null;closeSheet();res(b.dataset.el)}),true)})}
-async function evolve(m,to){const o=$('#evo'),im=$('#evimg'),msg=$('#evmsg');o.classList.add('on');stopMusic();im.src=sprite(m.sp,stg(m));im.className='px';im.style.filter=sprF(m);
+async function evolve(m,to){const o=$('#evo'),im=$('#evimg'),msg=$('#evmsg');o.classList.add('on');stopMusic();im.src=sprM(m);im.className='px';im.style.filter=sprF(m);
  await typeText(msg,`${nm(m)}'s spirit is stirring...`);await sleep(1000);sfx('evo');im.classList.add('evoflash');await typeText(msg,to===2?'An ancient legend awakens!':'The legend awakens!');await sleep(1600);
  const r=m.hp/st(m).hp,old=nm(m);m.stg=to;m.hp=Math.round(st(m).hp*r)||1;im.classList.remove('evoflash');im.src=sprite(m.sp,to);restart(im,'appear');sfx('win');
  await typeText(msg,`${old} awakened into ${nm(m)}!`);await new Promise(r=>{o.onclick=()=>{o.onclick=null;r()};setTimeout(r,3500*SPEED)});o.classList.remove('on');
