@@ -610,23 +610,23 @@ function nextEvo(m){if(m.asc)return null;const r=SP[m.sp].rar,c=SHC[r],s=stg(m);
 const shard=(sp,n=1)=>{S.shards[sp]=(S.shards[sp]||0)+n};
 const stars=m=>`<span class="stars">${'★'.repeat(stg(m)+1+(m.asc?1:0))}</span>`;
 Object.assign(TOOLS,{
- kamera:{n:'Kamera Perangkap',d:'Shows which beasts live in each area, and rare beasts appear 10% more often',rec:{kristal:1,rotan:3,buluh:2},ic:'kit_teropong'},
- kompas:{n:'Kompas',d:'At a trail fork, shows what waits down the risky path',price:160,ic:'kit_teropong'},
- pemotong:{n:'Pemotong Jerat',d:'Doubles the chance that a beast you free from a snare joins you',rec:{jerat:4,batu:2},ic:'it_jerat'},
- kotakUbat:{n:'Kotak Ubat',d:'Each Ubat Akar heals 40 HP instead of 25',price:120,ic:'item_ubat'},
- bekasAir:{n:'Bekas Air',d:'After each win your team heals 30% instead of 25%',price:140,ic:'it_buluh'},
- bukuNota:{n:'Buku Nota',d:'Once per Rest, a wrong trivia answer does not break your streak',reward:'Reach a trivia streak of 5',ic:'it_peti'},
- bekal:{n:'Bekal Nasi',d:'Resting keeps half of your win streak',rec:{biji:3,madu:2},ic:'it_biji'},
- topi:{n:'Topi Ranger',d:'Ambushers are 1 level lower, and you seize 1 extra snare',reward:'Defeat Jalak the poacher in Sabah',ic:'kit_kasut'}});
+ kamera:{n:'Kamera Perangkap',d:'Shows which beasts live in each area, and rare beasts appear 10% more often',rec:{kristal:1,rotan:3,buluh:2}},
+ kompas:{n:'Kompas',d:'At a trail fork, shows what waits down the risky path',price:160},
+ pemotong:{n:'Pemotong Jerat',d:'Doubles the chance that a beast you free from a snare joins you',rec:{jerat:4,batu:2}},
+ kotakUbat:{n:'Kotak Ubat',d:'Each Ubat Akar heals 40 HP instead of 25',price:120},
+ bekasAir:{n:'Bekas Air',d:'After each win your team heals 30% instead of 25%',price:140},
+ bukuNota:{n:'Buku Nota',d:'Once per Rest, a wrong trivia answer does not break your streak',reward:'Reach a trivia streak of 5'},
+ bekal:{n:'Bekal Nasi',d:'Resting keeps half of your win streak',rec:{biji:3,madu:2}},
+ topi:{n:'Topi Ranger',d:'Ambushers are 1 level lower, and you seize 1 extra snare',reward:'Defeat Jalak the poacher in Sabah'}});
 Object.assign(GEAR,{
- arangKayu:{n:'Arang Kayu',slot:'h',d:l=>`Ghaib moves +${[10,15,20][l-1]}%`,rec:{damar:2,batu:1},ic:'it_batu'},
- labuAir:{n:'Labu Air',slot:'h',d:l=>`Air moves +${[10,15,20][l-1]}%`,rec:{buluh:2,madu:1},ic:'it_madu'},
- tanahLiat:{n:'Kepingan Tanah Liat',slot:'h',d:l=>`Tanah moves +${[10,15,20][l-1]}%`,rec:{batu:3,biji:1},ic:'it_batu'},
- selendang:{n:'Selendang Angin',slot:'h',d:l=>`Angin moves +${[10,15,20][l-1]}%`,rec:{rotan:2,biji:2},ic:'eq_batik'},
- getah:{n:'Getah Pelapik',slot:'p',d:l=>`The first hit taken each battle does ${[20,25,30][l-1]}% less damage`,rec:{damar:2,rotan:2},ic:'it_damar'},
- taliIjuk:{n:'Tali Ijuk',slot:'p',d:l=>`${[30,40,50][l-1]}% less likely to be stunned or dazed`,rec:{rotan:3},ic:'it_rotan'},
- loceng:{n:'Loceng Buluh',slot:'h',d:l=>`While it leads, the foe's Spirit bar fills ${[10,15,20][l-1]}% slower`,rec:{buluh:3,damar:1},ic:'it_buluh'},
- maduKecil:{n:'Bekas Madu Kecil',slot:'p',d:l=>`Once per battle, heals ${[15,20,25][l-1]}% HP when HP drops below 30%`,rec:{madu:2,batu:1},ic:'it_madu'}});
+ arangKayu:{n:'Arang Kayu',slot:'h',d:l=>`Ghaib moves +${[10,15,20][l-1]}%`,rec:{damar:2,batu:1}},
+ labuAir:{n:'Labu Air',slot:'h',d:l=>`Air moves +${[10,15,20][l-1]}%`,rec:{buluh:2,madu:1}},
+ tanahLiat:{n:'Kepingan Tanah Liat',slot:'h',d:l=>`Tanah moves +${[10,15,20][l-1]}%`,rec:{batu:3,biji:1}},
+ selendang:{n:'Selendang Angin',slot:'h',d:l=>`Angin moves +${[10,15,20][l-1]}%`,rec:{rotan:2,biji:2}},
+ getah:{n:'Getah Pelapik',slot:'p',d:l=>`The first hit taken each battle does ${[20,25,30][l-1]}% less damage`,rec:{damar:2,rotan:2}},
+ taliIjuk:{n:'Tali Ijuk',slot:'p',d:l=>`${[30,40,50][l-1]}% less likely to be stunned or dazed`,rec:{rotan:3}},
+ loceng:{n:'Loceng Buluh',slot:'h',d:l=>`While it leads, the foe's Spirit bar fills ${[10,15,20][l-1]}% slower`,rec:{buluh:3,damar:1}},
+ maduKecil:{n:'Bekas Madu Kecil',slot:'p',d:l=>`Once per battle, heals ${[15,20,25][l-1]}% HP when HP drops below 30%`,rec:{madu:2,batu:1}}});
 const EBOOST={Api:'damarBara',Air:'labuAir',Tanah:'tanahLiat',Angin:'selendang',Ghaib:'arangKayu'};
 const KIC=t=>'art/'+(TOOLS[t].ic||'kit_'+t)+'.png';
 const UB=()=>hasTool('kotakUbat')?40:25;
@@ -1053,12 +1053,12 @@ function teamSheet(){const n=S.team.length;
 function evoLabel(m){const n=nextEvo(m);if(!n)return null;const have=S.shards[m.sp]||0;return[n.to==='asc'?'Ascend':'Awaken',`${have} / ${n.cost} Serpihan ${SP[m.sp].nm[0]} · needs Lv ${n.minL}${have<n.cost&&S.wildS?` · Serpihan Rimba can fill the gap (${S.wildS})`:''}`]}
 async function teamMenu(i){const m=S.team[i],o=[['st','Stats and gear','','Moves, gear and details']];if(i)o.push(['lead','Make lead','','Leads into every battle']);
  if(S.items.ubat&&m.hp>0&&m.hp<st(m).hp)o.push(['ub','Use Ubat Akar',"art/item_ubat.png",`Heals ${UB()} HP · you have ${S.items.ubat}`]);
- const e=evoLabel(m);if(e)o.push(['evo',e[0],'',e[1]]);if(S.team.length>1)o.push(['box','Send to the Grove','','Rests in the Spirit Grove']);o.push(['x','Back','']);
+ const e=evoLabel(m);if(e)o.push(['evo',e[0],`art/sh_${SP[m.sp].t}.png`,e[1]]);if(S.team.length>1)o.push(['box','Send to the Grove','','Rests in the Spirit Grove']);o.push(['x','Back','']);
  const c=await choice(nm(m),o);
  if(c==='st'){await statSheet(m)}if(c==='lead'){S.team.splice(i,1);S.team.unshift(m)}if(c==='ub'){S.items.ubat--;m.hp=Math.min(st(m).hp,m.hp+UB());sfx('heal');renderTop()}
  if(c==='evo'){await tryEvo(m)}if(c==='box'){S.box.push(S.team.splice(i,1)[0])}save();teamSheet()}
 async function groveMenu(i){const m=S.box[i],full=S.team.length>=6,dup=S.team.concat(S.box).filter(x=>x.sp===m.sp).length>1,o=[['st','Stats and gear','','Moves, gear and details'],['join',full?'Swap into the team':'Join the team','',full?'Choose who goes to the Grove':'']];
- const e=evoLabel(m);if(e)o.push(['evo',e[0],'',e[1]]);o.push(['rel','Release','',`Returns to the wild. +5 Serpihan ${SP[m.sp].nm[0]}${dup?'':' (your only one)'}`]);o.push(['x','Back','']);
+ const e=evoLabel(m);if(e)o.push(['evo',e[0],`art/sh_${SP[m.sp].t}.png`,e[1]]);o.push(['rel','Release','',`Returns to the wild. +5 Serpihan ${SP[m.sp].nm[0]}${dup?'':' (your only one)'}`]);o.push(['x','Back','']);
  const c=await choice(nm(m),o);
  if(c==='st')await statSheet(m);
  if(c==='join'){if(!full)S.team.push(S.box.splice(i,1)[0]);else{const w=await choice(`Swap ${nm(m)} with...`,S.team.map((t,j)=>[j,`${nm(t)} · Lv ${t.lvl}`,sprite(t.sp,stg(t)),types(t).join(' / ')]).concat([['x','Cancel','']]));if(w!=='x'){const out=S.team[w];S.team[w]=m;S.box[i]=out}}}
